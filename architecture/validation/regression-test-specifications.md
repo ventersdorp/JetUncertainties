@@ -123,3 +123,17 @@ Expected: Safe copy or explicit prohibition.
 Instrumentation: ASan and UBSan.
 
 Status: not executed.
+
+## RT011 (F005)
+Copy combined-mass component with deterministic nonzero group contributions; compare original and copy. Expected equivalent output.
+
+## RT012 (F012)
+Configure two instances with different truth-label names; evaluate in both orders in separate processes. Expected instance-specific results independent of order.
+
+## RT013 (F013)
+Evaluate zero, negative and non-finite mass-to-energy ratios. Expected documented safe rejection or finite defined output; confirm contract.
+
+## RT014 (F014)
+Test configured tagging-region restrictions after confirming supported scientific requirements. Oracle pending.
+
+All four specifications are unexecuted.

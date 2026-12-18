@@ -4,3 +4,7 @@
 "ADH003","External interface compatibility workaround","F002","Upstream provenance; interface versions; maintenance history","hypothesis; cost and maintenance impact unverified"
 "ADH004","Construction coupling","17 concrete construction branches","AST dependencies; change history; extension cost","hypothesis; cost and maintenance impact unverified"
 "ADH005","Environment-dependent calibration resolution","Root/Helpers.cxx:97-125","Resolved resource hashes; environment comparison; maintenance cost","hypothesis; cost and maintenance impact unverified"
+"ADH006","Duplicated parametrisation logic","Specialised classes","Clone detection and semantic comparison","hypothesis"
+"ADH007","Implicit external data contracts","Auxiliary attributes","Producer and schema verification","hypothesis"
+"ADH008","Shared state compromising configuration isolation","F012","Multi-instance tests","hypothesis"
+"ADH009","Deferred external integration functionality","F014","Upstream history and requirements","hypothesis"

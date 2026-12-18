@@ -31,3 +31,6 @@
 "R030","JetUncertaintiesTool","jet::PtMassUncertaintyComponent","construction","Root/JetUncertaintiesTool.cxx","1041-1340","bf6ab05c997284cf82d651a204b71d3e69ca5487","E2","preliminary textual inspection"
 "R031","JetUncertaintiesTool","jet::PtUncertaintyComponent","construction","Root/JetUncertaintiesTool.cxx","1041-1340","bf6ab05c997284cf82d651a204b71d3e69ca5487","E2","preliminary textual inspection"
 "R032","JetUncertaintiesTool","jet::PunchthroughUncertaintyComponent","construction","Root/JetUncertaintiesTool.cxx","1041-1340","bf6ab05c997284cf82d651a204b71d3e69ca5487","E2","preliminary textual inspection"
+"R033","jet::CombinedMassUncertaintyComponent","jet::UncertaintyGroup","intended ownership and copying","Root/CombinedMassUncertaintyComponent.cxx","54-119","bf6ab05c997284cf82d651a204b71d3e69ca5487","E2","preliminary textual inspection"
+"R034","jet::CombinedMassUncertaintyComponent","jet::UncertaintyHistogram","borrowed weight pointers","Root/CombinedMassUncertaintyComponent.cxx","54-83","bf6ab05c997284cf82d651a204b71d3e69ca5487","E2","preliminary; lifetime verification pending"
+"R035","jet::CorrelationMatrix","JetUncertaintiesTool","invocation","Root/CorrelationMatrix.cxx","329-344","bf6ab05c997284cf82d651a204b71d3e69ca5487","E2","preliminary textual inspection"
