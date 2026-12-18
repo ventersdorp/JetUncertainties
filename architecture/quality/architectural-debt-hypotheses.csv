@@ -1,0 +1,6 @@
+"id","hypothesis","evidence","validation","status"
+"ADH001","Inconsistent ownership and copy semantics","F003;F005;F007;F008;F009;F011","RT001-RT007;RT009-RT010; ownership graph; change history","hypothesis; cost and maintenance impact unverified"
+"ADH002","Systematic state complexity","F006;F010","RT008; execution model; state transition analysis","hypothesis; cost and maintenance impact unverified"
+"ADH003","External interface compatibility workaround","F002","Upstream provenance; interface versions; maintenance history","hypothesis; cost and maintenance impact unverified"
+"ADH004","Construction coupling","17 concrete construction branches","AST dependencies; change history; extension cost","hypothesis; cost and maintenance impact unverified"
+"ADH005","Environment-dependent calibration resolution","Root/Helpers.cxx:97-125","Resolved resource hashes; environment comparison; maintenance cost","hypothesis; cost and maintenance impact unverified"
