@@ -137,3 +137,7 @@ Evaluate zero, negative and non-finite mass-to-energy ratios. Expected documente
 Test configured tagging-region restrictions after confirming supported scientific requirements. Oracle pending.
 
 All four specifications are unexecuted.
+
+## RT015 (F015)
+
+Construct a supported deterministic configuration with zero uncertainty for at least one jet. Evaluate correlation and inspect output for non-finite values. Confirm the intended zero-variance contract before asserting rejection or a defined sentinel. Status: not executed.
