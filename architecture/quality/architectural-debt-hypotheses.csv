@@ -8,3 +8,6 @@
 "ADH007","Implicit external data contracts","Auxiliary attributes","Producer and schema verification","hypothesis"
 "ADH008","Shared state compromising configuration isolation","F012","Multi-instance tests","hypothesis"
 "ADH009","Deferred external integration functionality","F014","Upstream history and requirements","hypothesis"
+"ADH010","Historical software disconnected from production API","F018","Resolve includes and historical interfaces","hypothesis"
+"ADH011","Campaign-specific parser duplication","testingMacros/InputScripts","Token and semantic clone analysis","hypothesis"
+"ADH012","Undocumented or obsolete execution environments","testingMacros","Extract interpreter and resource requirements","hypothesis"
