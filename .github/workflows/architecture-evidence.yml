@@ -21,11 +21,14 @@ jobs:
           python-version: '3.12'
       - run: |
           set -eu
-          python -m py_compile architecture/scripts/*supporting.py
+          python -m py_compile architecture/scripts/*.py
           for output in evidence-a evidence-b; do
             python architecture/scripts/extract-supporting.py --out "$output"
             python architecture/scripts/resolve-supporting.py "$output"
             python architecture/scripts/validate-supporting.py "$output"
+            python architecture/scripts/normalise-evidence.py "$output"
+            python architecture/scripts/sample-evidence.py "$output"
+            python architecture/scripts/validate-normalised.py "$output"
           done
           diff -r evidence-a evidence-b
           git diff --exit-code
