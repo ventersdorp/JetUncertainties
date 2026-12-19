@@ -1,0 +1,6 @@
+baseline,run,artifact,stratum,index,path,line,reference,verdict,rationale
+bf6ab05c997284cf82d651a204b71d3e69ca5487,50477136338,17304913240,python-import-candidate,39186,testingMacros/InputScripts/Final2012/ParseEtaIntercalInput.py,8,ProviderHistoHelpers,true-positive,Explicit import statement; runtime resolution not assessed
+bf6ab05c997284cf82d651a204b71d3e69ca5487,50477136338,17304913240,python-import-candidate,39598,testingMacros/InputScripts/Moriond2016/MakeFileForMJB.py,15,ParsePunchthroughInput,true-positive,Explicit import statement; runtime resolution not assessed
+bf6ab05c997284cf82d651a204b71d3e69ca5487,50477136338,17304913240,python-import-candidate,39373,testingMacros/InputScripts/ICHEP2016/ParsePunchthroughInput.py,8,ProviderHistoHelpers,true-positive,Explicit import statement; runtime resolution not assessed
+bf6ab05c997284cf82d651a204b71d3e69ca5487,50477136338,17304913240,python-import-candidate,39337,testingMacros/InputScripts/ICHEP2016/ParseInputs.py,15,ParseHighPtInput,true-positive,Explicit import statement; runtime resolution not assessed
+bf6ab05c997284cf82d651a204b71d3e69ca5487,50477136338,17304913240,python-import-candidate,39297,testingMacros/InputScripts/ICHEP2016/ParseCrossCalInput.py,4,array,true-positive,Explicit import statement; runtime resolution not assessed
