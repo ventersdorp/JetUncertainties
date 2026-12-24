@@ -1,0 +1,6 @@
+"id","issue","verification"
+"U001","External framework bases and interfaces","Resolve matching upstream revision and AST"
+"U002","Native libraries","Configured build and binary inspection"
+"U003","Complete method calls and nested types","Compiler-aware extraction"
+"U004","Runtime resource resolution","Record resolved paths and hashes"
+"U005","Exclusive ownership and copy paths","Inspect callers and test"

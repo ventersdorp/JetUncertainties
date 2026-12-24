@@ -1,0 +1,3 @@
+# Current limitations
+
+Preliminary Git tree inventory: 409 tracked files; 31 core headers inspected textually; 30 named non-nested classes provisionally identified. No comprehensive implementation inspection, compiler-aware extraction, configured build, binary or runtime verification yet. Exact upstream revision and release unknown. External interfaces, ownership and complete class inventory unresolved. Commercial tool versions, licences and availability unverified. No C4 abstraction level approved yet. Branch creation verified at baseline; publication of these files is authorised. Preliminary counts and diagrams require reconciliation against reproducible extraction.

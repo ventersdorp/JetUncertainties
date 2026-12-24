@@ -1,0 +1,18 @@
+@startuml
+ title Preliminary ownership (intended, not verified exclusive)
+ class JetUncertaintiesTool
+ class UncertaintyGroup
+ class UncertaintySet
+ class UncertaintyComponent
+ class UncertaintyHistogram
+ class ValidityHistogram
+ class ResolutionHelper
+ JetUncertaintiesTool *-- UncertaintyGroup
+ JetUncertaintiesTool *-- UncertaintySet
+ JetUncertaintiesTool *-- ResolutionHelper
+ JetUncertaintiesTool *-- ValidityHistogram : copy alias risk F008
+ UncertaintySet --> UncertaintyGroup : borrows
+ UncertaintyGroup *-- UncertaintyGroup
+ UncertaintyGroup *-- UncertaintyComponent
+ UncertaintyComponent *-- UncertaintyHistogram
+@enduml
