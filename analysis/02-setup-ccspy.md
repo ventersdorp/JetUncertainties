@@ -61,7 +61,7 @@ mkdir -p ~/dev/jetunc-sonargraph/bin
 git -C ~/dev/JetUncertainties fetch origin analysis
 ```
 ```bash
-git -C ~/dev/JetUncertainties archive origin/analysis analysis | tar -x -C ~/dev/jetunc-sonargraph
+git -C ~/dev/JetUncertainties archive FETCH_HEAD analysis | tar -x -C ~/dev/jetunc-sonargraph
 ```
 ```bash
 ls ~/dev/jetunc-sonargraph/analysis/sonargraph
