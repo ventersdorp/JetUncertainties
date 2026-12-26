@@ -55,21 +55,21 @@ mkdir -p ~/dev && git clone https://github.com/ventersdorp/JetUncertainties.git 
 Run these one at a time:
 
 ```bash
-mkdir -p ~/dev/jetunc-sonargraph/bin
+mkdir -p ~/dev/jetunc-sonargraph/bin ~/dev/jetunc-sonargraph/guide
 ```
 ```bash
 git -C ~/dev/JetUncertainties fetch origin analysis
 ```
 ```bash
-git -C ~/dev/JetUncertainties archive FETCH_HEAD analysis | tar -x -C ~/dev/jetunc-sonargraph
+git -C ~/dev/JetUncertainties archive FETCH_HEAD:analysis/sonarGraph | tar -x -C ~/dev/jetunc-sonargraph/guide
 ```
 ```bash
-ls ~/dev/jetunc-sonargraph/analysis/sonargraph
+ls ~/dev/jetunc-sonargraph/guide/scripts
 ```
 
 Example result: `capture.sh`, `fetch-headers.sh`, `include-packages.txt`, `jetunc-layers.arc`.
 
-This copies the files without switching the branch you are working on.
+The three commands make two folders, download the `analysis` branch, and unpack this guide. They do not switch the branch you are working on.
 
 ### Step 4. Install ccspy (3 min)
 
@@ -82,7 +82,9 @@ cp /Applications/Sonargraph.app/Contents/Eclipse/bin/ccspy ~/dev/jetunc-sonargra
 chmod +x ~/dev/jetunc-sonargraph/bin/ccspy
 ```
 
-`cp` copies; `chmod +x` means "allow this to run".
+`cp` copies; `chmod +x` means "allow this to run". Neither prints anything when it works.
+
+Example check: `ls -l ~/dev/jetunc-sonargraph/bin` shows a line starting `-r-x` or `-rwx`. The `x` means runnable.
 
 ### Step 5. Test ccspy (2 min)
 
@@ -102,11 +104,11 @@ If it is still blocked on a work-managed Mac, ask your IT team to allow it.
 
 ### Step 6. Copy the headers (15 min, mostly waiting)
 
-1. Open **Docker** from Applications. Wait until it says the engine is running.
+1. Open **Docker** from Applications. Wait until it says the engine is running. Example: the whale icon in the top menu bar stops moving.
 2. Run:
 
 ```bash
-bash ~/dev/jetunc-sonargraph/analysis/sonargraph/fetch-headers.sh
+bash ~/dev/jetunc-sonargraph/guide/scripts/fetch-headers.sh
 ```
 
 Expected ending:
@@ -168,7 +170,7 @@ The pattern is always `ccspy`, then where to save, then the ordinary compiler co
 ### Step 2. Capture the library (10 min)
 
 ```bash
-bash ~/dev/jetunc-sonargraph/analysis/sonargraph/capture.sh
+bash ~/dev/jetunc-sonargraph/guide/scripts/capture.sh
 ```
 
 You will see one line per file, then a summary:
@@ -230,7 +232,7 @@ grep "error:" ~/dev/jetunc-sonargraph/capture.log | sort | uniq -c | sort -rn | 
 ~/dev/
 ├── JetUncertainties/          source code (unchanged)
 └── jetunc-sonargraph/         your work folder
-    ├── analysis/              this guide and scripts
+    ├── guide/                 this guide and scripts
     ├── bin/ccspy
     ├── deps/                  copied headers
     ├── ccspy/                 31 capture files

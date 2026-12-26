@@ -48,12 +48,14 @@ Eight sessions. Each has 30 minutes of practice and a 15-minute review. Finish [
 ### Practice (30 min)
 
 **1. Open Sonargraph.** Press **Cmd + Space**, type `Sonargraph`, press **Return**.
+- Example: a window opens with a row of icons (the *toolbar*) and mostly empty panels (the *views*).
 
 **2. Check the compiler definition.** Open the preferences (**Window → Preferences**, or the **Sonargraph** menu) and find the **C/C++** compiler definitions page.
 - `CLang` should be marked as the active definition. It is the default on a Mac.
 - If it is not, select it and *activate* it. Selecting alone is not enough.
 
 **3. Start the wizard.** Choose **File → New → System → System based on ccspy capturing directory**. The wording may differ slightly; look for "ccspy".
+- Example: a *wizard* opens. It is a set of pages you move through with **Next**.
 
 **4. Fill in the first pages.**
 
@@ -71,9 +73,11 @@ Tip: in a Mac folder window, press **Cmd + Shift + G** and type `~/dev/jetunc-so
 - Example: marking `dev/JetUncertainties` puts `Root`, `src` and the headers into one module.
 - If the wizard offers only subfolders, mark `Root`, `src/components` and the inner `JetUncertainties` folder.
 
-**6. Name the module** `JetUncertainties` and finish.
+**6. Name the module** `JetUncertainties` and click **Finish**.
+- Example: the Navigation view on the left now lists `JetUncertainties`.
 
-**7. Read the code.** Press **Refresh** in the toolbar. The first run may take several minutes.
+**7. Read the code.** Press **Refresh** in the toolbar, or press **F5** (on a MacBook Air, **Fn + F5**). The first run may take several minutes.
+- Example: a progress message appears, then the System view fills with figures.
 
 **8. Check the parser log.** Open **Window → Show View → C/C++ Parser Log**.
 
@@ -92,6 +96,7 @@ Tip: in a Mac folder window, press **Cmd + Shift + G** and type `~/dev/jetunc-so
 If this makes things worse, activate `CLang` again.
 
 **10. Save** with **File → Save**.
+- Example: Finder shows a new Sonargraph system folder inside `dev/jetunc-sonargraph`, next to `ccspy`.
 
 ### Review (15 min)
 
@@ -137,8 +142,10 @@ If this makes things worse, activate `CLang` again.
 **5. Search (5 min).** Choose **Edit → Search…** and type `CorrelationMatrix`. Select the class; Navigation jumps to it.
 
 **6. Look at the externals (3 min).** Find the node beginning **External** in Navigation. Those are ROOT and ATLAS classes your code uses. Sonargraph does not judge them.
+- Example: search inside it for `TH1`, ROOT's histogram class.
 
 **7. Check analysis depth (2 min).** Open **System → Analyzer Execution Level** and choose **Full**. Lower levels hide some results.
+- Example: System Diff, used in Session 8, only runs at **Full**.
 
 ### Review (15 min)
 
@@ -164,6 +171,8 @@ If this makes things worse, activate `CLang` again.
 ### Practice (30 min)
 
 **1. Open an Exploration view (5 min).** In the toolbar, open the Exploration drop-down and choose **Physical**. Click **+** to open the module, then `Root`.
+- Example: the source files appear in a column, joined by curved lines called *arcs*.
+- Lost? The **Home** button in the toolbar resets the view.
 
 **2. Focus on one file (8 min).** Without a focus, the picture is too busy.
 1. In Navigation, right-click `Root/UncertaintyGroup.cxx`.
@@ -217,6 +226,7 @@ JetUncertaintiesTool  ──creates──▶  CorrelationMatrix
 - Expected: no component cycle *(prediction)*. You may see a cycle between classes, labelled *logical*.
 
 **2. Turn on component creation (5 min).** Open **System → Configure…**, look for the C++ setting about creating components, and turn it on. Refresh.
+- Example: in Navigation, `CorrelationMatrix.h` and `CorrelationMatrix.cxx` now belong to one component, `CorrelationMatrix`.
 
 **3. Look again (3 min).**
 - Expected: one component cycle group with two members, `JetUncertaintiesTool` and `CorrelationMatrix` *(prediction)*.
@@ -284,6 +294,7 @@ Without notes, explain aloud in two minutes: what the library does, what sits at
 The *modified* version counts a whole `switch` as 1, so Sonargraph's values can be lower. `buildUncertaintyComponent` should drop, because it chooses between many cases.
 
 **3. Read the code behind a number (5 min).** Double-click `buildUncertaintyComponent`. Is it hard to understand, or just long and repetitive? Metrics point; you decide.
+- Example verdict: "Long, because it handles 17 component types one after another. Each step is simple. Splitting it is worthwhile but not urgent."
 
 **4. Check the system level (4 min).** Change the level to **System** or **Module** and find **NCCD**.
 - Expected: roughly 2 with component creation on *(prediction from includes: 1.96)*.
@@ -319,7 +330,7 @@ EntryPoints → Tools → Correlation → Grouping → Components → Histograms
 
 ### Practice (30 min)
 
-**1. Start small (8 min).** In the **Files** view, right-click the **Architecture** folder and create a new architecture file named `first`. Replace its contents with:
+**1. Start small (8 min).** In the **Files** view, right-click the **Architecture** folder and create a new architecture file named `first`. (**File → New → New Architecture File…** does the same.) Replace its contents with:
 
 ```
 artifact Tools
@@ -352,7 +363,7 @@ Save. The violations should disappear. You now know the core of the language.
 3. In Terminal, copy the prepared rules:
 
 ```bash
-pbcopy < ~/dev/jetunc-sonargraph/analysis/sonargraph/jetunc-layers.arc
+pbcopy < ~/dev/jetunc-sonargraph/guide/scripts/jetunc-layers.arc
 ```
 
 4. Click in the `layers` editor, press **Cmd + A**, then **Cmd + V**, then **Cmd + S**.
@@ -402,6 +413,7 @@ It works because `Grouping` comes first in the file, and the first match wins.
 ### Practice (30 min)
 
 **1. Create a practice model (3 min).** At the right of the toolbar, find the virtual model controls. Click the green **+** and name the new model `what-if`. Make sure it is selected.
+- Example: the drop-down list beside the **+** now shows `what-if` instead of `Modifiable`.
 
 **2. See the issues in order (7 min).** Open the **Issues** view, then the **Ranking** view. Ranking sorts by importance and urgency.
 - Use the filter option at the top right to show one category, such as cycle groups.
@@ -468,6 +480,7 @@ Always write a comment. An ignored issue without a reason is a mystery later.
 **5. Create a report (5 min).** Choose **File → Export to HTML/XML Report…**, select HTML and save it in `~/dev/jetunc-sonargraph`. Open it in Safari.
 
 **6. Save a snapshot (4 min).** Choose **File → Save Snapshot…**. A snapshot is a read-only copy of the whole analysis that a colleague can open.
+- Example: save it as `JetUncertainties-baseline` beside the report. It can include the source files, so check that sharing them is allowed.
 
 ### Review (15 min)
 
