@@ -1,0 +1,19 @@
+<?xml version="1.0" ?>
+<ns2:softwareSystem xmlns:ns2="http://www.hello2morrow.com/sonargraph/core" id="1b8d8f8439afa46f73ecb60d796b2076" version="27.8.1.216">
+	<description>Architectural analysis of the ATLAS JetUncertainties C++ package.</description>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/cplusplus" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdCppManualModule" name="Root" id="9e745c2ce4e5ead5324651a700402532" language="CPlusPlus">
+		<description></description>
+		<rootPath name="../../Root"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/cplusplus" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdCppManualModule" name="src" id="33c69ea6e4f0589d36ec2785faaca790" language="CPlusPlus">
+		<description></description>
+		<rootPath name="../../src"></rootPath>
+	</module>
+	<module xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/cplusplus" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdCppManualModule" name="util" id="76cf1206cfaa1568a3826fc00551c61d" language="CPlusPlus">
+		<description></description>
+		<rootPath name="../../util"></rootPath>
+	</module>
+	<systemExtension xmlns:ns4="http://www.hello2morrow.com/sonargraph/languageprovider/cplusplus" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ns4:xsdCppSystemSettings" language="CPlusPlus">
+		<ccspyDir>./ccspy-macos</ccspyDir>
+	</systemExtension>
+</ns2:softwareSystem>
