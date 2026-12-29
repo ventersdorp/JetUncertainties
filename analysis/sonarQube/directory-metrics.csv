@@ -1,0 +1,7 @@
+directory,files,ncloc,lines,complexity,cognitive_complexity,software_quality_security_issues,software_quality_reliability_issues,software_quality_maintainability_issues,sqale_index,sqale_debt_ratio,duplicated_lines,duplicated_lines_density,duplicated_blocks,duplicated_files
+JetUncertainties,32,1673,2593,83,14,0,0,114,911,1.8,0,0.0,0,0
+Root,30,8159,11485,2240,2196,0,0,285,2763,1.1,239,2.1,9,6
+share,182,,56991,,,0,0,0,0,0.0,0,0.0,0,0
+src/components,1,5,10,0,0,0,0,0,0,0.0,0,0.0,0,0
+testingMacros,144,16400,23598,2665,5323,13,136,3699,17588,3.6,7450,31.6,228,81
+util,8,3695,5056,834,1263,0,0,370,3819,3.4,241,4.8,9,4

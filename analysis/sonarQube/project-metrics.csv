@@ -1,0 +1,20 @@
+metric,value,unit,source
+ncloc,29932,count,project API screenshot
+lines,99733,count,project API screenshot
+files,397,count,project API screenshot
+complexity,5822,count,project API screenshot
+cognitive_complexity,8796,count,project API screenshot
+software_quality_security_issues,13,count,project API screenshot
+software_quality_reliability_issues,136,count,project API screenshot
+software_quality_maintainability_issues,4468,count,project API screenshot
+sqale_index,25081,minutes,project API screenshot
+sqale_debt_ratio,2.8,percent,project API screenshot
+duplicated_lines,7930,count,project API screenshot
+duplicated_lines_density,8.0,percent,project API screenshot
+duplicated_blocks,246,count,project API screenshot
+duplicated_files,91,count,project API screenshot
+security_rating,4,"rating (1=A,5=E)",project API screenshot
+reliability_rating,5,"rating (1=A,5=E)",project API screenshot
+sqale_rating,1,"rating (1=A,5=E)",project API screenshot
+coverage,,percent,project API screenshot
+alert_status,OK,status,project API screenshot
