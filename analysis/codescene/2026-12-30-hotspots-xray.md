@@ -47,3 +47,18 @@ CodeScene flagged no pair of functions in this file as changing together signifi
 On 30 December 2026, the X-Ray Structural Recommendations tab for `Root/JetUncertaintiesTool.cxx` reported no significant structural recommendations. The screen did not explain the decision or specify a threshold.
 
 The Virtual Code Review still flags complex logic within individual functions. For example, `initialize` has cyclomatic complexity 103 and 22 separate regions of nested logic. These observations support examining that function. The X-Ray tab provides no specific proposal for reorganising the file. Its result alone cannot establish whether the file is well structured.
+
+## Change Frequency Distribution
+
+CodeScene X-Ray for `Root/JetUncertaintiesTool.cxx`, 30 December 2026. The horizontal axis orders functions by decreasing change frequency. The vertical axis shows changes per function. The descending curve is a ranking, not a timeline.
+
+| Approximate positions on the zero-based horizontal axis | Changes per function | Estimated function count |
+|---|---:|---:|
+| 0–9 | 3 to 11 | 10 |
+| 10–35 | 2 | 26 |
+| 36–59 | 1 | 24 |
+| 60 onwards | 0 recorded | about 35 if the chart covers all 95 functions counted by the review |
+
+The graph suggests roughly 60 functions with recorded changes. These estimates come from the supplied chart, not an exported dataset. The leading ten entries appear to have frequencies 11, 9, 6, 6, 5, 4, 4, 3, 3 and 3. They account for approximately 54 of 130 function changes (42%). A single commit can change several functions. These counts cannot establish the share of effort, unique commits or changes in a particular year.
+
+The Hotspots table confirms that `initialize` (11 changes, complexity 103) and `buildUncertaintyComponent` (9 changes, complexity 77) lead the ranking. Both warrant inspection first because their frequent changes coincide with high complexity. The distribution alone cannot establish that they change together or that either contains a defect.
