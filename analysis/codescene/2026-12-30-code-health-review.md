@@ -31,3 +31,9 @@ The review lists three critical and nine advisory categories. Fourteen of 95 fun
 | `updateTagEfficiency` | 3 | 4 |
 
 The first two functions account for 35 of 73 bumps and both increased in cyclomatic complexity. They warrant closer inspection for maintainability. These measures do not evaluate scientific correctness.
+
+## Modularity Issue
+
+The Virtual Code Review for `Root/JetUncertaintiesTool.cxx` reports 95 functions and flags a risk of the module evolving into a Brain Class. This advisory concerns the organisation of the class as a whole. The count alone cannot establish how many distinct responsibilities the class has.
+
+CodeScene recommends looking for groups of functions that perform separate tasks or operate on different data. If such a group has a clear purpose, Extract Class would move the related functions and data into a separate class while preserving behaviour. The [X-Ray results](2026-12-30-hotspots-xray.md) provided no specific structural recommendation. Neither view identifies a verified group to extract.
