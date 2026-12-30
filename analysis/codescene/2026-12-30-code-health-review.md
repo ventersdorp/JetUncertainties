@@ -77,3 +77,40 @@ The expanded Virtual Code Review reports 11 complex conditional expressions acro
 All four also appear in the Complex Method list. The first two account for 7 of 11 flagged expressions (63.6%). A higher method complexity does not necessarily imply more complex expressions. For example, `applyCorrection` has CC 52 but no Complex Conditional entry.
 
 CodeScene suggests naming the decision rule in a separate function or, for simpler cases, storing its result in a clearly named variable. This can clarify intent. The review does not quantify the effect on Code Health or cyclomatic complexity.
+
+## Code Duplication
+
+The expanded CodeScene review for `Root/JetUncertaintiesTool.cxx` lists 24 functions with similar structure. This represents 25.3% of the 95 functions counted by the review. It does not measure duplicated lines or identify 24 pairs. The screenshot gives no pairings or similarity percentages.
+
+The following entries preserve the displayed order. The common `JetUncertaintiesTool::` prefix is omitted. The two entries labelled `ATLAS_NOT_THREAD_SAFE` cannot be distinguished by name in this view.
+
+| Entry | Displayed name | Also flagged for complexity |
+|---:|---|---|
+| 1 | `setScaleToMeV` | — |
+| 2 | `setScaleToGeV` | — |
+| 3 | `getRefMu` | — |
+| 4 | `getRefNPV` | — |
+| 5 | `getComponentName` | — |
+| 6 | `getComponentDesc` | — |
+| 7 | `getComponentCategory` | — |
+| 8 | `getComponentIsReducible` | — |
+| 9 | `getValidity` | — |
+| 10 | `getUncertainty` | — |
+| 11 | `getValidUncertainty` | — |
+| 12 | `getNormalizedCaloMassWeight` | Complex Method |
+| 13 | `getNormalizedTAMassWeight` | — |
+| 14 | `ATLAS_NOT_THREAD_SAFE` | — |
+| 15 | `ATLAS_NOT_THREAD_SAFE` | — |
+| 16 | `updateSplittingScale12` | — |
+| 17 | `updateSplittingScale23` | — |
+| 18 | `updateTau21` | — |
+| 19 | `updateTau32` | — |
+| 20 | `updateTau21WTA` | Complex Method |
+| 21 | `updateTau32WTA` | Complex Method |
+| 22 | `updateD2Beta1` | Complex Method and Complex Conditional |
+| 23 | `updateC2Beta1` | Complex Method and Complex Conditional |
+| 24 | `updateQw` | — |
+
+Five named methods also appear under Complex Method. Two of these, `updateD2Beta1` and `updateC2Beta1`, each have cyclomatic complexity 10 and two flagged conditional expressions. They merit comparison to determine whether they implement a shared rule or distinct calculations. The findings alone do not establish that these two methods match each other or that merging them would preserve scientific behaviour.
+
+The [X-Ray review](2026-12-30-hotspots-xray.md) found no significant internal change coupling. Structural similarity and repeated changes in the same revisions are separate observations.
