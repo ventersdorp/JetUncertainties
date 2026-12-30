@@ -114,3 +114,18 @@ The following entries preserve the displayed order. The common `JetUncertainties
 Five named methods also appear under Complex Method. Two of these, `updateD2Beta1` and `updateC2Beta1`, each have cyclomatic complexity 10 and two flagged conditional expressions. They merit comparison to determine whether they implement a shared rule or distinct calculations. The findings alone do not establish that these two methods match each other or that merging them would preserve scientific behaviour.
 
 The [X-Ray review](2026-12-30-hotspots-xray.md) found no significant internal change coupling. Structural similarity and repeated changes in the same revisions are separate observations.
+
+## Large Method
+
+The Virtual Code Review on 30 December 2026 flags four of 95 functions (4.2%) above its recommended C++ maximum of 70 lines. The excess uses the review's own counts. CC denotes cyclomatic complexity.
+
+| Method | Review lines | Lines over 70 | CC | X-Ray lines | X-Ray changes |
+|---|---:|---:|---:|---:|---:|
+| `initialize` | 390 | 320 | 103 | 568 | 11 |
+| `buildUncertaintyComponent` | 251 | 181 | 77 | 301 | 9 |
+| `applyCorrection` | 153 | 83 | 52 | 178 | 5 |
+| `addUncertaintyComponent` | 82 | 12 | 20 | — | — |
+
+Dashes indicate that the available [X-Ray excerpt](2026-12-30-hotspots-xray.md) did not show that row. The first three methods total 794 review lines and 1,047 X-Ray lines. The counting difference remains unresolved. Their length relative to the 2,327-line file cannot be established reliably from these figures.
+
+All four methods also appear under Complex Method and Bumpy Road. The first two remain priorities for inspection given their complexity and recorded changes. CodeScene recommends looking for a section that performs a distinct task and giving it a clearly named function. A comment followed by a conditional can help locate such a section. Splitting at arbitrary line counts can make the logic harder to follow.
