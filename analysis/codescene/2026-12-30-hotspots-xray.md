@@ -35,3 +35,9 @@ The following rows were visible in the CodeScene X-Ray Hotspots screenshot suppl
 The [Cloud X-Ray guide](https://codescene.io/docs/guides/technical/xray.html) describes a maximum of 200 revisions. The exact interval for this run is unknown. These frequencies cannot be treated as annual counts or summed to infer unique file commits.
 
 The strongest candidates for inspection are `initialize` and `buildUncertaintyComponent`. Together they span 869 lines (37.3% of the displayed file size). Both have complex conditions, complex and large methods, multiple regions of nested logic and deep nesting. Their high change frequencies reinforce the earlier review. By contrast, the constructor has six changes and complexity 2. Frequency alone does not establish maintenance difficulty. The screenshot does not show the frequency for `addBJetRegressionComponents`. No conclusion about scientific correctness follows from these results.
+
+## Internal Change Coupling
+
+The CodeScene X-Ray view for `Root/JetUncertaintiesTool.cxx` on 30 December 2026 reported “No significant internal temporal coupling found.”
+
+CodeScene flagged no pair of functions in this file as changing together significantly. The individual change counts for `initialize` (11), `buildUncertaintyComponent` (9) and `applyCorrection` (5) do not show how often their changes coincided. The view gives neither joint counts nor the reporting threshold. This result does not establish that functions never changed together, rule out dependencies in the code or address coupling between files.
