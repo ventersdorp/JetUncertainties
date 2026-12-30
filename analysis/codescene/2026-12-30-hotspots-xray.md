@@ -1,0 +1,37 @@
+# JetUncertainties hotspots and File X-Ray
+
+30 December 2026 · CodeScene Cloud project 88825 · configured branch `main`
+
+## File hotspots
+
+CodeScene flagged these seven files in the [header-inclusive inventory](2026-12-30-header-scope.md) at 00:48:39 UTC. The file hotspot window was one year. The dashboard reported Hotspot Code Health of 3.3 and Average Code Health of 6.9. The source commit was unavailable.
+
+| File | Commits | Lines | Code Health |
+|---|---:|---:|---:|
+| Root/JetUncertaintiesTool.cxx | 7 | 2327 | 1.82 |
+| util/FFJetSmearingTool_MyExample.cxx | 6 | 347 | 7.42 |
+| JetUncertainties/JetUncertaintiesTool.h | 4 | 213 | 10.00 |
+| util/MakeUncertaintyPlots.cxx | 3 | 1486 | 1.63 |
+| Root/FFJetSmearingTool.cxx | 2 | 662 | 4.38 |
+| Root/ConfigHelper.cxx | 2 | 251 | 8.96 |
+| util/testResolution.cxx | 2 | 241 | 8.54 |
+
+The two unhealthy hotspots account for 3,813 of 5,527 measured lines (69%). JetUncertaintiesTool.cxx had the highest file change count and a decline in Code Health from 1.86 to 1.82.
+
+## Root/JetUncertaintiesTool.cxx
+
+The following rows were visible in the CodeScene X-Ray Hotspots screenshot supplied on 30 December. This is an excerpt. The X-Ray badge displays 1, whereas the [Virtual Code Review](2026-12-30-code-health-review.md) reports 1.82. The reason for the display difference is unverified.
+
+| Displayed entry (class prefix omitted) | Change frequency | Lines | Function complexity |
+|---|---:|---:|---:|
+| initialize | 11 | 568 | 103 |
+| buildUncertaintyComponent | 9 | 301 | 77 |
+| JetUncertaintiesTool | 6 | 73 | 2 |
+| ATLAS_NOT_THREAD_SAFE (11/11) | 6 | 40 | 6 |
+| applyCorrection | 5 | 178 | 52 |
+| getUncertaintySet | 4 | 25 | 4 |
+| ~JetUncertaintiesTool | 4 | 25 | 3 |
+
+The [Cloud X-Ray guide](https://codescene.io/docs/guides/technical/xray.html) describes a maximum of 200 revisions. The exact interval for this run is unknown. These frequencies cannot be treated as annual counts or summed to infer unique file commits.
+
+The strongest candidates for inspection are `initialize` and `buildUncertaintyComponent`. Together they span 869 lines (37.3% of the displayed file size). Both have complex conditions, complex and large methods, multiple regions of nested logic and deep nesting. Their high change frequencies reinforce the earlier review. By contrast, the constructor has six changes and complexity 2. Frequency alone does not establish maintenance difficulty. The screenshot does not show the frequency for `addBJetRegressionComponents`. No conclusion about scientific correctness follows from these results.
