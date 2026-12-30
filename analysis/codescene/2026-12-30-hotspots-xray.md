@@ -34,7 +34,7 @@ The following rows were visible in the CodeScene X-Ray Hotspots screenshot suppl
 
 The [Cloud X-Ray guide](https://codescene.io/docs/guides/technical/xray.html) describes a maximum of 200 revisions. The exact interval for this run is unknown. These frequencies cannot be treated as annual counts or summed to infer unique file commits.
 
-The strongest candidates for inspection are `initialize` and `buildUncertaintyComponent`. Together they span 869 lines (37.3% of the displayed file size). Both have complex conditions, complex and large methods, multiple regions of nested logic and deep nesting. Their high change frequencies reinforce the earlier review. By contrast, the constructor has six changes and complexity 2. Frequency alone does not establish maintenance difficulty. The screenshot does not show the frequency for `addBJetRegressionComponents`. No conclusion about scientific correctness follows from these results.
+The strongest candidates for inspection are `initialize` and `buildUncertaintyComponent`. X-Ray reports 869 lines for these two methods combined, compared with 641 in the [Large Method review](2026-12-30-code-health-review.md#large-method). The line-count conventions are unverified, so the previous estimate of 37.3% of the file is withdrawn. Both have complex conditions, complex and large methods, multiple regions of nested logic and deep nesting. Their high change frequencies reinforce the earlier review. By contrast, the constructor has six changes and complexity 2. Frequency alone does not establish maintenance difficulty. The screenshot does not show the frequency for `addBJetRegressionComponents`. No conclusion about scientific correctness follows from these results.
 
 ## Internal Change Coupling
 
