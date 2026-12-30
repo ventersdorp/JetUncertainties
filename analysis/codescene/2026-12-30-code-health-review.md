@@ -61,4 +61,19 @@ The expanded CodeScene Virtual Code Review on 30 December 2026 flags 14 of 95 fu
 
 The three highest scores match the [X-Ray results](2026-12-30-hotspots-xray.md). X-Ray recorded 11 changes for `initialize`, 9 for `buildUncertaintyComponent` and 5 for `applyCorrection`. Cyclomatic complexity measures independent paths through the method. It does not count defects or directly measure testing effort.
 
-CodeScene recommends examining four separately reported complex conditionals first. A complex conditional concerns an individual decision expression, whereas Complex Method measures the whole method. The report shown here does not locate all four expressions or establish how much the scores would change after refactoring.
+CodeScene recommends examining the Complex Conditional findings first.
+
+## Complex Conditional
+
+The expanded Virtual Code Review reports 11 complex conditional expressions across four methods. Each row gives the line reference shown by CodeScene for that method. The review does not list a separate line for every expression.
+
+| Method | Line reference | Complex expressions | Method CC |
+|---|---:|---:|---:|
+| `buildUncertaintyComponent` | 1106 | 4 | 77 |
+| `initialize` | 516 | 3 | 103 |
+| `updateD2Beta1` | 2951 | 2 | 10 |
+| `updateC2Beta1` | 3005 | 2 | 10 |
+
+All four also appear in the Complex Method list. The first two account for 7 of 11 flagged expressions (63.6%). A higher method complexity does not necessarily imply more complex expressions. For example, `applyCorrection` has CC 52 but no Complex Conditional entry.
+
+CodeScene suggests naming the decision rule in a separate function or, for simpler cases, storing its result in a clearly named variable. This can clarify intent. The review does not quantify the effect on Code Health or cyclomatic complexity.
