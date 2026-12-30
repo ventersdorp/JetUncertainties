@@ -41,3 +41,9 @@ The strongest candidates for inspection are `initialize` and `buildUncertaintyCo
 The CodeScene X-Ray view for `Root/JetUncertaintiesTool.cxx` on 30 December 2026 reported “No significant internal temporal coupling found.”
 
 CodeScene flagged no pair of functions in this file as changing together significantly. The individual change counts for `initialize` (11), `buildUncertaintyComponent` (9) and `applyCorrection` (5) do not show how often their changes coincided. The view gives neither joint counts nor the reporting threshold. This result does not establish that functions never changed together, rule out dependencies in the code or address coupling between files.
+
+## Structural Recommendations
+
+On 30 December 2026, the X-Ray Structural Recommendations tab for `Root/JetUncertaintiesTool.cxx` reported no significant structural recommendations. The screen did not explain the decision or specify a threshold.
+
+The Virtual Code Review still flags complex logic within individual functions. For example, `initialize` has cyclomatic complexity 103 and 22 separate regions of nested logic. These observations support examining that function. The X-Ray tab provides no specific proposal for reorganising the file. Its result alone cannot establish whether the file is well structured.
