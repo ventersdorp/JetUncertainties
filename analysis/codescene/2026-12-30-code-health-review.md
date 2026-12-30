@@ -37,3 +37,28 @@ The first two functions account for 35 of 73 bumps and both increased in cycloma
 The Virtual Code Review for `Root/JetUncertaintiesTool.cxx` reports 95 functions and flags a risk of the module evolving into a Brain Class. This advisory concerns the organisation of the class as a whole. The count alone cannot establish how many distinct responsibilities the class has.
 
 CodeScene recommends looking for groups of functions that perform separate tasks or operate on different data. If such a group has a clear purpose, Extract Class would move the related functions and data into a separate class while preserving behaviour. The [X-Ray results](2026-12-30-hotspots-xray.md) provided no specific structural recommendation. Neither view identifies a verified group to extract.
+
+## Complex Method
+
+The expanded CodeScene Virtual Code Review on 30 December 2026 flags 14 of 95 functions (14.7%). The C++ recommendation displayed is cyclomatic complexity (CC) below 9. The table transcribes the review with the common `JetUncertaintiesTool::` prefix omitted.
+
+| Method | CC |
+|---|---:|
+| `initialize` | 103 |
+| `buildUncertaintyComponent` | 77 |
+| `applyCorrection` | 52 |
+| `addUncertaintyComponent` | 20 |
+| `updateTau32WTA` | 15 |
+| `updateTau21WTA` | 15 |
+| `readHistoFromParam` | 15 |
+| `getSmearingFactor` | 14 |
+| `addBJetRegressionComponents` | 12 |
+| `updateTagEfficiency` | 11 |
+| `updateTagScaleFactor` | 10 |
+| `updateC2Beta1` | 10 |
+| `updateD2Beta1` | 10 |
+| `getNormalizedCaloMassWeight` | 10 |
+
+The three highest scores match the [X-Ray results](2026-12-30-hotspots-xray.md). X-Ray recorded 11 changes for `initialize`, 9 for `buildUncertaintyComponent` and 5 for `applyCorrection`. Cyclomatic complexity measures independent paths through the method. It does not count defects or directly measure testing effort.
+
+CodeScene recommends examining four separately reported complex conditionals first. A complex conditional concerns an individual decision expression, whereas Complex Method measures the whole method. The report shown here does not locate all four expressions or establish how much the scores would change after refactoring.
