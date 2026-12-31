@@ -141,3 +141,9 @@ The 11 transformation and combination scripts identified under `python_scripts/`
 On 31 December 2026 at 13:59 the Architectural Component Editor showed `JetUncertainties/testingMacros/InputScripts/**` assigned to `AC08 - Input Preparation`. With the commit frequency filter at zero, the Files panel marked all five immediate directories as matches: `Final2012`, `ICHEP2016`, `January2018_specialStatTerms`, `Moriond2016` and `Prerec2012`.
 
 This confirms the directory mapping. The pattern does not include sibling directory `python_scripts/`. The screenshot provides neither a matched file count nor component metrics from a subsequent analysis.
+
+### AC01 header assignment
+
+On 31 December 2026 at 14:04 the editor showed `JetUncertainties/JetUncertainties/JetUncertaintiesTool.h` assigned to `AC01 - Uncertainty Orchestration`. All five input directories still matched AC08.
+
+The earlier creation screen showed `JetUncertainties/Root/JetUncertaintiesTool.cxx` in the custom pattern field. The subsequent screenshot shows only the header in that field. Verification of the saved implementation pattern remains open.
