@@ -259,3 +259,21 @@ A read-only review of nine files on GitHub at [revision b167bd8](https://github.
 | `testingMacros/python_scripts/Make4DCorrelationMatrix.py` | Creates and prints the correlation matrix canvas. |
 
 The two Python correlation scripts directly support plotting. Their inclusion therefore has evidence beyond co-change. This initial list does not establish coverage of all macros. Keep `util/OptionHelper.h` separate pending a check of its other consumers.
+
+### AC07 configuration and save
+
+At 21:33 on 31 December 2026, the editor showed all nine paths from the preceding review under `AC07 - Scientific Visualisation`, each prefixed with `JetUncertainties/`. The eight plotting paths temporarily entered under AC08 had been removed from that component. `AC08 - Input Preparation` retained only `JetUncertainties/testingMacros/InputScripts/**`. The configuration page then confirmed a successful update and reported eight components. This confirms the save, leaving file coverage for the subsequent audit.
+
+### AC09 candidate review
+
+Inspection of [revision 9c446ed](https://github.com/ventersdorp/JetUncertainties/tree/9c446edc2eb93962c3cfad0d9cea7136e82ad9c5) supports five explicit paths for `AC09 - Tests and Examples`. These files were read without running the programs or submitting jobs.
+
+| Proposed CodeScene path | Observed role |
+|---|---|
+| `JetUncertainties/util/testBJetRegression.cxx` | Exercises the B-jet regression settings. |
+| `JetUncertainties/util/testResolution.cxx` | Exercises jet corrections and retrieves uncertainties. |
+| `JetUncertainties/util/testTool.cxx` | Initialises the tool and applies corrections. |
+| `JetUncertainties/util/FFJetSmearingTool_MyExample.cxx` | Demonstrates how to initialise and apply the smearing tool. |
+| `JetUncertainties/testingMacros/run/makeStrongReductionTests.py` | Generates alternative configurations and supports batch submission for reduction studies. |
+
+Both `util/testResolution.cxx` and the AC07 utility `util/MakeUncertaintyPlots.cxx` include `OptionHelper.h`. Leave this shared header unassigned for the coverage audit. The proposed paths avoid the AC07 plotting utilities and the AC08 input tree.
