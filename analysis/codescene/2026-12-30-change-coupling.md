@@ -175,3 +175,105 @@ The last column gives the By Commits degree for pairs meeting the same 50% thres
 | Root/Helpers.cxx | util/MakeUncertaintyPlots.cxx | 50% | 10 |  |
 | Root/PileupUncertaintyComponent.cxx | util/MakeUncertaintyPlots.cxx | 50% | 10 |  |
 | Root/JetUncertaintiesTool.cxx | Root/UncertaintyComponent.cxx | 50% | 18 |  |
+
+## Sum of Couplings, 31 December 2026
+
+The four screenshots cover 85 distinct file paths in descending order from 204 to 8. The three overlaps match at UncertaintyGroup.h, UncertaintySet.h and the 13 rows from ParseCrossCalInput.py through PerJetFlavourUncertaintyComponent.h. Each path appears once below. The captures do not establish whether further rows follow.
+
+[CodeScene’s guide to coupling health](https://helpcenter.codescene.com/en/help/articles/1844075-how-to-assess-coupling-health-in-codescene) describes this measure as the cumulative frequency of changes alongside other files. A commit changing A, B and C contributes two co-changes for A, one with B and one with C. A later change to A and B adds another. A then has three co-changes with two distinct partners.
+
+### Implications for review
+
+`Root/JetUncertaintiesTool.cxx` leads with 204 co-changes. Only two partners appear for it in the captured Across Commits results at 50%. Those results count distinct pairs meeting a percentage threshold under a different grouping rule. The aggregate cannot be reconstructed from that filtered list.
+
+The [hotspot and X-Ray results](2026-12-30-hotspots-xray.md) give the implementation a Code Health score of 1.82. Its high co-change count strengthens the case for reviewing `initialize` and `buildUncertaintyComponent` first. The header ranks second with 172 co-changes and scores 10 for Code Health. Review the interface when assessing the impact of implementation changes. The count alone gives no evidence that the header needs rewriting or that the two files always change together.
+
+### Captured ranking
+
+| Repository-relative path | Number of couplings |
+|---|---:|
+| `Root/JetUncertaintiesTool.cxx` | 204 |
+| `JetUncertainties/JetUncertaintiesTool.h` | 172 |
+| `Root/UncertaintyEnum.cxx` | 153 |
+| `JetUncertainties/UncertaintyEnum.h` | 153 |
+| `Root/CorrelationMatrix.cxx` | 152 |
+| `Root/UncertaintyComponent.cxx` | 148 |
+| `util/MakeUncertaintyPlots.cxx` | 141 |
+| `util/MakeCorrelationMatrixPlots.cxx` | 138 |
+| `Root/Helpers.cxx` | 127 |
+| `Root/CombinedMassUncertaintyComponent.cxx` | 114 |
+| `Root/ValidityHistogram.cxx` | 108 |
+| `JetUncertainties/Helpers.h` | 105 |
+| `testingMacros/python_scripts/PlotHelpers.py` | 103 |
+| `testingMacros/python_scripts/Make4DCorrelationMatrix.py` | 103 |
+| `testingMacros/python_scripts/CorrelationMatrixHelpers.py` | 103 |
+| `JetUncertainties/FlavourUncertaintyComponent.h` | 98 |
+| `util/testTool.cxx` | 83 |
+| `JetUncertainties/UncertaintyHistogram.h` | 81 |
+| `JetUncertainties/CorrelationMatrix.h` | 81 |
+| `Root/PileupUncertaintyComponent.cxx` | 80 |
+| `JetUncertainties/UncertaintyGroup.h` | 78 |
+| `util/OptionHelper.h` | 76 |
+| `Root/UncertaintyHistogram.cxx` | 75 |
+| `Root/FlavourUncertaintyComponent.cxx` | 73 |
+| `Root/PerJetFlavourUncertaintyComponent.cxx` | 70 |
+| `Root/PunchthroughUncertaintyComponent.cxx` | 69 |
+| `Root/ClosebyUncertaintyComponent.cxx` | 69 |
+| `Root/UncertaintySet.cxx` | 65 |
+| `Root/ConfigHelper.cxx` | 65 |
+| `JetUncertainties/CombinedMassUncertaintyComponent.h` | 65 |
+| `testingMacros/run/makeStrongReductionTests.py` | 61 |
+| `testingMacros/InputScripts/Prerec2012/MakeFileForMJB.py` | 61 |
+| `testingMacros/InputScripts/Moriond2016/ParsebJESInput.py` | 61 |
+| `testingMacros/InputScripts/ICHEP2016/ParsePunchthroughInput.py` | 61 |
+| `testingMacros/InputScripts/ICHEP2016/ParsePileupInput.py` | 61 |
+| `testingMacros/InputScripts/ICHEP2016/ParseNonClosureInput.py` | 61 |
+| `testingMacros/InputScripts/ICHEP2016/ParseInsituInput_MJB.py` | 61 |
+| `testingMacros/InputScripts/ICHEP2016/ParseInsituInput.py` | 61 |
+| `testingMacros/InputScripts/ICHEP2016/ParseInputs.py` | 61 |
+| `testingMacros/InputScripts/ICHEP2016/ParseHighPtInput.py` | 61 |
+| `testingMacros/InputScripts/ICHEP2016/MakeFileForMJB.py` | 61 |
+| `testingMacros/InputScripts/ICHEP2016/CalculateHighPtTerm.py` | 61 |
+| `JetUncertainties/UncertaintyComponent.h` | 59 |
+| `Root/FFJetSmearingTool.cxx` | 57 |
+| `JetUncertainties/ConfigHelper.h` | 54 |
+| `JetUncertainties/PileupUncertaintyComponent.h` | 53 |
+| `JetUncertainties/UncertaintySet.h` | 49 |
+| `testingMacros/python_scripts/ConvertOldHistosToNewHistos.py` | 42 |
+| `testingMacros/python_scripts/AtlasStyleMacro.py` | 42 |
+| `testingMacros/code/MakeUncertaintyPlots.C` | 42 |
+| `testingMacros/InputScripts/Prerec2012/ProviderHistoHelpers.py` | 42 |
+| `testingMacros/InputScripts/Prerec2012/ParsebJESInput.py` | 42 |
+| `testingMacros/InputScripts/Prerec2012/ParsePunchthroughInput.py` | 42 |
+| `testingMacros/InputScripts/Prerec2012/ParsePileupInput.py` | 42 |
+| `testingMacros/InputScripts/Prerec2012/ParseNonClosureInput.py` | 42 |
+| `testingMacros/InputScripts/Prerec2012/ParseInsituInput.py` | 42 |
+| `testingMacros/InputScripts/Prerec2012/ParseInputs.py` | 42 |
+| `testingMacros/InputScripts/Prerec2012/ParseHighPtInput.py` | 42 |
+| `testingMacros/InputScripts/Prerec2012/ParseFlavourInput.py` | 42 |
+| `testingMacros/InputScripts/Prerec2012/ParseEtaIntercalInput.py` | 42 |
+| `testingMacros/InputScripts/Prerec2012/ParseCrossCalInput.py` | 42 |
+| `testingMacros/InputScripts/Prerec2012/Parse2012Input.py` | 42 |
+| `Root/PtUncertaintyComponent.cxx` | 42 |
+| `Root/PtMassEtaUncertaintyComponent.cxx` | 42 |
+| `Root/PtEtaUncertaintyComponent.cxx` | 42 |
+| `Root/PtAbsMassUncertaintyComponent.cxx` | 42 |
+| `testingMacros/python_scripts/CombineRootFiles.py` | 31 |
+| `Root/ResolutionHelper.cxx` | 28 |
+| `Root/PtLogPtMassForTagSFUncertaintyComponent.cxx` | 24 |
+| `Root/UncertaintyGroup.cxx` | 22 |
+| `JetUncertainties/FFJetSmearingTool.h` | 20 |
+| `Root/LargeRTopologyUncertaintyComponent.cxx` | 16 |
+| `JetUncertainties/PerJetFlavourUncertaintyComponent.h` | 15 |
+| `testingMacros/atlasstyle/AtlasStyle.C` | 11 |
+| `JetUncertainties/ValidityHistogram.h` | 11 |
+| `JetUncertainties/PunchthroughUncertaintyComponent.h` | 11 |
+| `JetUncertainties/PtUncertaintyComponent.h` | 11 |
+| `JetUncertainties/PtMassUncertaintyComponent.h` | 11 |
+| `JetUncertainties/PtMassEtaUncertaintyComponent.h` | 11 |
+| `JetUncertainties/PtEtaUncertaintyComponent.h` | 11 |
+| `util/FFJetSmearingTool_MyExample.cxx` | 9 |
+| `util/testResolution.cxx` | 8 |
+| `util/testBJetRegression.cxx` | 8 |
+| `Root/ConstantUncertaintyComponent.cxx` | 8 |
+| `JetUncertainties/ConstantUncertaintyComponent.h` | 8 |
