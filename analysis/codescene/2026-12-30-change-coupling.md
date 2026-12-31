@@ -31,10 +31,22 @@ Five visible pairs include `Root/CorrelationMatrix.cxx`. Nine include `Root/JetU
 
 ## Hover view for Root/JetUncertaintiesTool.cxx, 31 December 2026
 
-The lower table capture confirms all nine highlighted relationships. Seven are within Root and two link to util. Based on the displayed percentages, a 50% minimum would leave eight pairs across the project and one involving this file. This is a prediction for the filtered view.
+The lower table capture confirms all nine highlighted relationships. Seven are within Root and two link to util.
 
 The yellow links indicate stable trends. For example, the visible 76% for `UncertaintyComponent.cxx` and `ValidityHistogram.cxx` belongs to that pair alone. It cannot be assigned to either file's link with `JetUncertaintiesTool.cxx`. The two links to plotting utilities cross the Root and util directories. The graph does not explain why these files changed together.
 
 ## Separate MCP observations
 
 For the same implementation file, the CodeScene MCP file inventory dated 30 December 2026 at 00:48:39 UTC returned different degrees for four previously checked pairs. In web / MCP order these were UncertaintyEnum.cxx (50% / 59%), ConfigHelper.cxx (42% / 48%), CorrelationMatrix.cxx (40% / 42%) and PerJetFlavourUncertaintyComponent.cxx (38% / 41%). The cause is unverified. All 18 rows above use the web view exclusively.
+
+## By Commits at 50%, 31 December 2026
+
+The screenshot confirms the first eight pairs in the table above, with unchanged degrees and average revisions. Month, no overlay and all six exclusions remained selected. The 50% pair is included.
+
+| Displayed pairs | Minimum 29% | Minimum 50% |
+|---|---:|---:|
+| All | 18 | 8 |
+| Involving `Root/JetUncertaintiesTool.cxx` | 9 | 1 |
+| Involving `Root/CorrelationMatrix.cxx` | 5 | 4 |
+
+The filter hid ten pairs. The only remaining partner of `JetUncertaintiesTool.cxx` is `UncertaintyEnum.cxx` (50%, 16 average revisions). Four pairs involving `CorrelationMatrix.cxx` remain at 76%, 71%, 62% and 62%. Their average revision counts range from seven to eight. The change in which file appears most connected reflects the display threshold. It provides no evidence of a change to the software or its history.
