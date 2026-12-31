@@ -117,3 +117,19 @@ On 31 December 2026 the editor listed 16 files in `JetUncertainties/testingMacro
 | File comparison | 1 | Leave `CompareRootFiles.py` unassigned until its use for validation or data preparation is clear. |
 
 The four AC07 candidates are a working proposal. No source files were inspected or changed and no CodeScene patterns were saved in this step.
+
+### AC08 input preparation
+
+On 31 December 2026 the editor showed five immediate subdirectories under `JetUncertainties/testingMacros/InputScripts/`. The earlier Sum of Couplings table provides examples for three of them.
+
+| Directory | Evidence from the supplied views |
+|---|---|
+| `Final2012/` | Directory name only |
+| `ICHEP2016/` | `ParsePileupInput.py` and `ParseInputs.py` |
+| `January2018_specialStatTerms/` | Directory name only |
+| `Moriond2016/` | `ParsebJESInput.py` |
+| `Prerec2012/` | `ParsePileupInput.py`, `ParseInputs.py` and `ParsebJESInput.py` |
+
+Repeated parser names support grouping these scripts by input preparation across years. The names do not establish code duplication or joint changes. Keep AC08 as one provisional component. Check the two remaining directories before applying a rule to the entire tree.
+
+The 11 transformation and combination scripts identified under `python_scripts/` remain candidates. Include a script in AC08 if it prepares inputs for the uncertainty calculations. A script that processes results after a calculation may serve a different purpose. The directory listing alone cannot resolve this distinction. No component patterns were saved.
