@@ -55,3 +55,18 @@ For a functional analysis, keep each confirmed pair together provisionally. Sepa
 On 31 December 2026 the Architectural Component Editor listed one file in `JetUncertainties/src/components/`, `JetUncertainties_entries.cxx`. The screenshot covers this subdirectory only. It does not show whether `src/` contains other entries.
 
 The path and filename suggest framework registration. The directory name alone does not establish a separate architectural responsibility. Retain the file as a candidate for framework integration and defer a separate CodeScene component until there is evidence that tracking registration changes independently would help the analysis. No mapping was applied.
+
+### Utilities and plotting
+
+On 31 December 2026 the editor showed eight files in `JetUncertainties/util/`. Their names suggest the following roles.
+
+| Provisional role | Files |
+|---|---|
+| Plotting | `JMR_MakeUncertaintyPlots.cxx`, `MakeCorrelationMatrixPlots.cxx`, `MakeUncertaintyPlots.cxx` |
+| Tests | `testBJetRegression.cxx`, `testResolution.cxx`, `testTool.cxx` |
+| Usage example | `FFJetSmearingTool_MyExample.cxx` |
+| Option handling | `OptionHelper.h` |
+
+In By Commits, `Root/CorrelationMatrix.cxx` had 71% coupling with `MakeCorrelationMatrixPlots.cxx` and 62% with `MakeUncertaintyPlots.cxx` (7 and 8 average revisions respectively). Across Commits reported 54% coupling between these two plotting files (11 average revisions). These are historical associations. They do not establish a source dependency or show that all eight utilities change together.
+
+For the first component analysis, separate plotting from tests and examples so that changes to plotting alongside the core calculations can be distinguished from changes to tests. Leave the placement of `OptionHelper.h` open pending evidence of which programs use it. Compare these groups with `testingMacros/` before saving any mapping. No CodeScene settings were changed.
