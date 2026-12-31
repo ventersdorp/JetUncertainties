@@ -23,3 +23,9 @@ The map therefore provides no independent confirmation of the proposed first rev
 On 31 December 2026, Configuration → Architectural Components confirmed that the project had no defined components. The diagrams on this page illustrate the feature and provide no JetUncertainties results.
 
 The project links to the Architectural Component Editor. Before adopting a directory mapping, check whether related files belong together. For example, `Root/JetUncertaintiesTool.cxx` and `JetUncertainties/JetUncertaintiesTool.h` occupy different directories but implement and declare the same class. Separating them would make changes to that class appear across two components. No mapping has been applied.
+
+### Repository scope in the editor
+
+On 31 December 2026, the editor showed five directories under the repository node `JetUncertainties/` with the commit frequency filter set to zero. These were `JetUncertainties/`, `Root/`, `src/`, `testingMacros/` and `util/`. The outer name identifies the repository. The inner directory of the same name contains headers.
+
+The editor suggested `JetUncertainties/**` at repository level. Assigning that pattern alone to one component would group all five directories together and prevent comparison between them. The editor also offers custom patterns and allows further patterns to be added to an existing component. This provides a way to group related headers and implementations. The screenshots show no component assignment.
