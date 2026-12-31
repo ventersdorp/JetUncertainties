@@ -182,3 +182,15 @@ At 21:06 the editor listed both patterns under `AC02 - Uncertainty Models`.
 | Header | `JetUncertainties/JetUncertainties/?*UncertaintyComponent.h` |
 
 At 21:07 the configuration page reported three architectural components, up from two after AC01 and AC08. Together the screenshots support the AC02 save. The header matches and component-level analysis results remain unverified.
+
+### AC03 configuration and save
+
+On 31 December 2026 at 21:11, the editor listed six explicit paths under `AC03 - Uncertainty Management`.
+
+| Implementation | Header |
+|---|---|
+| `JetUncertainties/Root/UncertaintyComponent.cxx` | `JetUncertainties/JetUncertainties/UncertaintyComponent.h` |
+| `JetUncertainties/Root/UncertaintyGroup.cxx` | `JetUncertainties/JetUncertainties/UncertaintyGroup.h` |
+| `JetUncertainties/Root/UncertaintySet.cxx` | `JetUncertainties/JetUncertainties/UncertaintySet.h` |
+
+AC03 includes the base class. The AC02 patterns require a prefix before `UncertaintyComponent`, so they exclude both base-class files. At 21:12 the configuration page confirmed a successful update and showed four architectural components, up from three. The screenshots establish the configuration change. They provide no new component metrics.
