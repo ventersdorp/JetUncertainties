@@ -159,3 +159,9 @@ On 31 December 2026 the editor displayed two components with three patterns.
 | AC08 - Input Preparation | `JetUncertainties/testingMacros/InputScripts/**` |
 
 The two AC01 patterns group the implementation and header across directories. Neither overlaps the AC08 tree. After submission, the JetUncertainties configuration page displayed “Project updated successfully!” and reported two architectural components at 14:06 on 31 December 2026. This confirms the save. The preceding editor view supplies the names and patterns above. The confirmation page provides no new component metrics or refactoring recommendations.
+
+### AC02 wildcard check before assignment
+
+The editor showed the candidate `JetUncertainties/Root/*UncertaintyComponent.cxx` with no component selected. A local Python fnmatch check against the 29 Root filenames reconstructed above matched 17 files, including `UncertaintyComponent.cxx`, reserved for AC03. Requiring at least one prefix character with `JetUncertainties/Root/?*UncertaintyComponent.cxx` matched the 16 specialised implementations and excluded the base file.
+
+[CodeScene glob documentation](https://docs.enterprise.codescene.io/versions/4.4.1/configuration/projects.html) describes the single-character wildcard. The counts are predictions from the filename check. Verify the revised pattern in the editor before updating the project. No AC02 assignment has been confirmed.
