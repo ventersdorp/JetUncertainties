@@ -102,3 +102,18 @@ Keep matching headers and implementations together. The examples below are candi
 | Tests and examples | Test programs and example in `util/`, plus `testingMacros/run/makeStrongReductionTests.py` |
 
 For a functional view, grouping the Python and C++ plotting files together makes their co-change internal to visualisation. Retain the file-level results above to study cross-language maintenance. Check the remaining Python filenames before extending this grouping. Framework registration, dictionary and option headers, and files with unclear roles remain unassigned in this proposal. No CodeScene configuration was changed.
+
+### Python scripts and the AC07 boundary
+
+On 31 December 2026 the editor listed 16 files in `JetUncertainties/testingMacros/python_scripts/`. A directory-wide rule for AC07 (Scientific Visualisation) would include 12 scripts for which the available evidence does not establish a plotting role. Use four individual paths for the proposed mapping, pending review.
+
+| Candidate role | Count | Evidence and proposed treatment |
+|---|---:|---|
+| Correlation workflow | 2 | Include `CorrelationMatrixHelpers.py` and `Make4DCorrelationMatrix.py` provisionally. Each has 71% Across Commits coupling with the C++ correlation plotting utility. This supports a shared maintenance workflow but does not establish that either script renders plots. |
+| Plotting support | 2 | Include `AtlasStyleMacro.py` and `PlotHelpers.py` on filename evidence alone. |
+| Component manipulation | 5 | Review `AddEmptyComponent.py`, `ExtractComponent.py`, `StripComponent.py`, `SwapComponents.py` and `SwitchComponentName.py` for AC08 (Input Preparation). |
+| Histogram transformation | 4 | Review `ChangeHistoRange.py`, both histogram conversion scripts and `MakeTH3DFromTH2Ds.py` for AC08. |
+| File combination | 2 | Review `CombineRootFiles.py` and `CombineRootAndConfigFilesAfterReduction.py` for AC08. Their position in the workflow remains uncertain. |
+| File comparison | 1 | Leave `CompareRootFiles.py` unassigned until its use for validation or data preparation is clear. |
+
+The four AC07 candidates are a working proposal. No source files were inspected or changed and no CodeScene patterns were saved in this step.
