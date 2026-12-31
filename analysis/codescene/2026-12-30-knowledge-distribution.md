@@ -79,3 +79,9 @@ Three author entries account for approximately 78% of historical contributions t
 Each estimate uses the rectangle’s area divided by the full chart area (approximately 509 × 509 pixels), rounded to a whole percentage. The first rectangle occupies about 53% of the chart, consistent with the panel. The screenshot supplies no exact numerical breakdown for the other entries.
 
 The distribution shows concentrated historical authorship even though the file falls below the knowledge island threshold. Author entries may include shared identities. The chart cannot establish how many people can maintain the file today. The dashboard’s 72% for two developers covers the project as a whole and cannot be substituted for this file’s distribution.
+
+## Off-boarding simulation, 31 December 2026
+
+The Bus Factor page under Simulations → Offboarding displayed “Analysis Disabled”. CodeScene attributed the restriction to administrator settings. No simulation ran and no numerical bus factor or projected change in code familiarity was available.
+
+The dashboard attributes 72% of the project’s code to two developers. That figure describes historical authorship. It cannot establish how much knowledge would remain if either or both left, or how many departures would make the project unmaintainable.
