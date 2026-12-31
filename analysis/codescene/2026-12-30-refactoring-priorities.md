@@ -164,4 +164,8 @@ The two AC01 patterns group the implementation and header across directories. Ne
 
 The editor showed the candidate `JetUncertainties/Root/*UncertaintyComponent.cxx` with no component selected. A local Python fnmatch check against the 29 Root filenames reconstructed above matched 17 files, including `UncertaintyComponent.cxx`, reserved for AC03. Requiring at least one prefix character with `JetUncertainties/Root/?*UncertaintyComponent.cxx` matched the 16 specialised implementations and excluded the base file.
 
-[CodeScene glob documentation](https://docs.enterprise.codescene.io/versions/4.4.1/configuration/projects.html) describes the single-character wildcard. The counts are predictions from the filename check. Verify the revised pattern in the editor before updating the project. No AC02 assignment has been confirmed.
+[CodeScene glob documentation](https://docs.enterprise.codescene.io/versions/4.4.1/configuration/projects.html) describes the single-character wildcard. The counts are predictions from the filename check. Verify the revised pattern in the editor before updating the project.
+
+### AC02 draft in the editor
+
+On 31 December 2026 at 20:57–20:58 the editor displayed `JetUncertainties/Root/?*UncertaintyComponent.cxx` as the sole pattern under `AC02 - Uncertainty Models`. The AC01 and AC08 patterns were unchanged. The Files panel was at System level. The screenshots do not establish which implementation files matched, whether the base file was excluded or whether AC02 was saved. No header pattern was listed for AC02.
