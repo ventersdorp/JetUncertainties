@@ -169,3 +169,16 @@ The editor showed the candidate `JetUncertainties/Root/*UncertaintyComponent.cxx
 ### AC02 draft in the editor
 
 On 31 December 2026 at 20:57–20:58 the editor displayed `JetUncertainties/Root/?*UncertaintyComponent.cxx` as the sole pattern under `AC02 - Uncertainty Models`. The AC01 and AC08 patterns were unchanged. The Files panel was at System level. The screenshots do not establish which implementation files matched, whether the base file was excluded or whether AC02 was saved. No header pattern was listed for AC02.
+
+### AC02 editor checks and save
+
+On 31 December 2026 at 21:03, the filtered list showed 16 fully visible AC02 matches, including `PtMassUncertaintyComponent.cxx`. A further row for `PunchthroughUncertaintyComponent.cxx` showed a partial match annotation. The earlier estimate of 16 specialised implementations should therefore not be used as a verified total. The selected base file `UncertaintyComponent.cxx` showed no component assignment, consistent with reserving it for AC03.
+
+At 21:06 the editor listed both patterns under `AC02 - Uncertainty Models`.
+
+| File type | Pattern |
+|---|---|
+| Implementation | `JetUncertainties/Root/?*UncertaintyComponent.cxx` |
+| Header | `JetUncertainties/JetUncertainties/?*UncertaintyComponent.h` |
+
+At 21:07 the configuration page reported three architectural components, up from two after AC01 and AC08. Together the screenshots support the AC02 save. The header matches and component-level analysis results remain unverified.
