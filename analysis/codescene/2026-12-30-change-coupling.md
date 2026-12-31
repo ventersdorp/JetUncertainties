@@ -62,3 +62,21 @@ Both screenshots show By Commits, a 50% minimum, no overlay and the same six exc
 | Decreasing (blue) | 0 | 0 |
 
 For example, the link between `Root/CorrelationMatrix.cxx` and `util/MakeCorrelationMatrixPlots.cxx` shows 71% coupling and seven average revisions. Its yellow line indicates a stable trend in both views. The screenshots do not establish that the historical percentage was exactly 71% at each earlier date. The ten pairs hidden by the 50% filter are outside this comparison.
+
+## Across Commits at 34%, 31 December 2026
+
+The screenshot shows Month, no overlay and the same six selected exclusion filters. The nine fully visible rows are transcribed below. The next row is cut off. The project’s rule for grouping separate commits is unverified.
+
+| File A | File B | Degree | Average revisions |
+|---|---|---:|---:|
+| testingMacros/python_scripts/CorrelationMatrixHelpers.py | testingMacros/python_scripts/Make4DCorrelationMatrix.py | 100% | 5 |
+| Root/ClosebyUncertaintyComponent.cxx | Root/PunchthroughUncertaintyComponent.cxx | 100% | 5 |
+| JetUncertainties/UncertaintyComponent.h | JetUncertainties/UncertaintyHistogram.h | 85% | 7 |
+| JetUncertainties/PileupUncertaintyComponent.h | JetUncertainties/UncertaintyHistogram.h | 83% | 6 |
+| JetUncertainties/PileupUncertaintyComponent.h | JetUncertainties/UncertaintyComponent.h | 83% | 6 |
+| JetUncertainties/CombinedMassUncertaintyComponent.h | JetUncertainties/UncertaintyGroup.h | 83% | 6 |
+| Root/UncertaintyComponent.cxx | Root/ValidityHistogram.cxx | 77% | 9 |
+| JetUncertainties/UncertaintyComponent.h | JetUncertainties/UncertaintySet.h | 76% | 7 |
+| JetUncertainties/UncertaintyGroup.h | util/OptionHelper.h | 76% | 7 |
+
+All nine degrees exceed 50%, already more than the eight pairs in By Commits at 50% with Month selected. A lower display threshold alone cannot account for this difference. The two 100% pairs each have only five average revisions, so neither establishes a design defect or predicts future changes. The pair Root/UncertaintyComponent.cxx and Root/ValidityHistogram.cxx appears at 76% with seven average revisions By Commits and 77% with nine Across Commits. This compares methods of grouping changes, not two dates.
