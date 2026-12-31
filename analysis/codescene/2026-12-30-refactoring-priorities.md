@@ -277,3 +277,82 @@ Inspection of [revision 9c446ed](https://github.com/ventersdorp/JetUncertainties
 | `JetUncertainties/testingMacros/run/makeStrongReductionTests.py` | Generates alternative configurations and supports batch submission for reduction studies. |
 
 Both `util/testResolution.cxx` and the AC07 utility `util/MakeUncertaintyPlots.cxx` include `OptionHelper.h`. Leave this shared header unassigned for the coverage audit. The proposed paths avoid the AC07 plotting utilities and the AC08 input tree.
+
+### AC09 save and preliminary coverage audit
+
+On 31 December 2026 at 21:40 the editor showed the five AC09 paths above. CodeScene confirmed a successful update and reported nine architectural components.
+
+The following counts reconstruct the 43 patterns from the editor screenshots. They predict matches before reanalysis. The CodeScene file inventory for project 88825 is dated 30 December 2026 at 00:48:39 UTC and predates the configuration. All 179 returned paths occur in the local comparison set. The earlier map displayed 192 files. Equal counts alone cannot establish identical membership or revision.
+
+For the local comparison, use Git tree `bf6ab05c997284cf82d651a204b71d3e69ca5487` under `Root/`, `JetUncertainties/`, `src/`, `util/` and `testingMacros/`, retaining .cxx, .cpp, .C, .h and .py files. Remove the repository prefix once from CodeScene paths. Match exact paths case-sensitively, require a non-empty filename prefix for AC02 and match the InputScripts subtree recursively for AC08. Count each matching path once per component.
+
+| Component | Patterns | Local source files | CodeScene inventory |
+|---|---:|---:|---:|
+| AC01 | 2 | 2 | 2 |
+| AC02 | 2 | 34 | 34 |
+| AC03 | 6 | 6 | 5 |
+| AC04 | 6 | 6 | 6 |
+| AC05 | 8 | 8 | 6 |
+| AC06 | 4 | 4 | 4 |
+| AC07 | 9 | 9 | 8 |
+| AC08 | 1 | 82 | 78 |
+| AC09 | 5 | 5 | 5 |
+| Assigned | 43 | 156 of 192 (81.25%) | 148 of 179 (82.68%) |
+| Unassigned | | 36 | 31 |
+| Assigned to multiple components | | 0 | 0 |
+
+All 43 patterns match locally. Four exact paths have no match in the older API inventory. The other four assigned paths absent from the API are covered by the AC08 wildcard. The reason for the inventory difference is unresolved.
+
+#### Local source paths absent from the API inventory
+
+| Path | Projected component |
+|---|---|
+| `JetUncertainties/JetHelpers.h` | AC05 |
+| `JetUncertainties/JetUncertaintiesDict.h` | Unassigned |
+| `JetUncertainties/UncertaintyEnum.h` | AC05 |
+| `JetUncertainties/UncertaintySet.h` | AC03 |
+| `src/components/JetUncertainties_entries.cxx` | Unassigned |
+| `testingMacros/CommonScripts/atlasStyleMacro.py` | Unassigned |
+| `testingMacros/InputScripts/ICHEP2016/CalculateHighPtTerm.py` | AC08 |
+| `testingMacros/InputScripts/January2018_specialStatTerms/CalculateHighPtTerm.py` | AC08 |
+| `testingMacros/InputScripts/January2018_specialStatTerms/CalculateHighPtTerm_noMJB.py` | AC08 |
+| `testingMacros/InputScripts/Moriond2016/CalculateHighPtTerm.py` | AC08 |
+| `testingMacros/atlasstyle/AtlasLabels.h` | Unassigned |
+| `testingMacros/atlasstyle/AtlasStyle.h` | Unassigned |
+| `testingMacros/python_scripts/Make4DCorrelationMatrix.py` | AC07 |
+
+#### Unassigned paths common to both inventories
+
+- `testingMacros/CommonScripts/BandUtils.py`
+- `testingMacros/CommonScripts/FormattingUtils.py`
+- `testingMacros/CommonScripts/JESUncertainty_GraphUtils.py`
+- `testingMacros/CommonScripts/JESUncertainty_RatioUtils.py`
+- `testingMacros/CommonScripts/RatioUtils.py`
+- `testingMacros/CommonScripts/prettyPalette.py`
+- `testingMacros/atlasstyle/AtlasLabels.C`
+- `testingMacros/code/CompareCorrelations.C`
+- `testingMacros/code/MakeMultijetPlots.C`
+- `testingMacros/code/MakeMultijetPlots_Njets.C`
+- `testingMacros/code/MakeUJUncertaintyPlots.C`
+- `testingMacros/code/ProduceJESUncPlots.C`
+- `testingMacros/code/ProduceJESUncPlotsByCategory.C`
+- `testingMacros/code/ProduceReductionPlots.C`
+- `testingMacros/code/PropagateJES.C`
+- `testingMacros/code/StressTest.C`
+- `testingMacros/code/test-UJU.cpp`
+- `testingMacros/python_scripts/AddEmptyComponent.py`
+- `testingMacros/python_scripts/ChangeHistoRange.py`
+- `testingMacros/python_scripts/CombineRootAndConfigFilesAfterReduction.py`
+- `testingMacros/python_scripts/CombineRootFiles.py`
+- `testingMacros/python_scripts/CompareRootFiles.py`
+- `testingMacros/python_scripts/ConvertOldHistosToNewHistos.py`
+- `testingMacros/python_scripts/ConvertOldUJHistosToNewHistos.py`
+- `testingMacros/python_scripts/ExtractComponent.py`
+- `testingMacros/python_scripts/MakeTH3DFromTH2Ds.py`
+- `testingMacros/python_scripts/StripComponent.py`
+- `testingMacros/python_scripts/SwapComponents.py`
+- `testingMacros/python_scripts/SwitchComponentName.py`
+- `testingMacros/random_stuff/TestJESUnc.C`
+- `util/OptionHelper.h`
+
+All 30 local Root implementations are covered. Review dictionary and registration files separately from shared option handling. Inspect remaining scripts and macros by responsibility before extending the mapping. A blanket testingMacros rule would overlap AC07, AC08 and AC09. No reanalysis was triggered.
