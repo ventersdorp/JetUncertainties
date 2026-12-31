@@ -135,3 +135,9 @@ Repeated parser names support grouping these scripts by input preparation across
 The 2018 listing also includes `CreateNonClosureInput.py`, `CopyJERHists.py` and two high-pt calculation scripts. A parser-only rule would omit these potential input preparation steps. Preview `JetUncertainties/testingMacros/InputScripts/**` for AC08 and review its matches before saving. This proposal covers the five folders, including the unidentified entry. The evidence for three folders comes from selected coupling rows, so individual file roles remain provisional.
 
 The 11 transformation and combination scripts identified under `python_scripts/` remain candidates. Include a script in AC08 if it prepares inputs for the uncertainty calculations. A script that processes results after a calculation may serve a different purpose. The directory listing alone cannot resolve this distinction. No component patterns were saved.
+
+### AC08 assignment verified in the editor
+
+On 31 December 2026 at 13:59 the Architectural Component Editor showed `JetUncertainties/testingMacros/InputScripts/**` assigned to `AC08 - Input Preparation`. With the commit frequency filter at zero, the Files panel marked all five immediate directories as matches: `Final2012`, `ICHEP2016`, `January2018_specialStatTerms`, `Moriond2016` and `Prerec2012`.
+
+This confirms the directory mapping. The pattern does not include sibling directory `python_scripts/`. The screenshot provides neither a matched file count nor component metrics from a subsequent analysis.
