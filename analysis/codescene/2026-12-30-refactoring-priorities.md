@@ -459,3 +459,23 @@ The audit compared the editor patterns with the Git tree at `bf6ab05c997284cf82d
 Every pattern matched at least one Git source file. No file matched multiple patterns in either inventory. The two deliberate exceptions are `JetUncertainties/JetUncertaintiesDict.h` and `src/components/JetUncertainties_entries.cxx`. The 13 Git source files absent from the earlier inventory comprise these two exceptions, seven individually mapped files and four AC08 input scripts.
 
 CodeScene project 88825 still reports `no_components` for the analysis dated 30 December 2026 at 00:49:07 UTC. That analysis predates the editor changes. The audit supports reanalysis. Verify the nine component names, actual file counts and unmapped files against the new snapshot before interpreting component metrics.
+
+### Session 7.30 | Architectural reanalysis, 31 December 2026
+
+The authenticated CodeScene results for project 88825 at 22:14:52 UTC identify repository revision `30dc850`. A Git comparison with `bf6ab05` found no changes to the 192 files with extensions .C, .cpp, .cxx, .h or .py. The component inventory returned all nine expected names and zero unmapped files. All 179 distinct paths in the file inventory matched exactly one audited rule and the resulting component agreed with CodeScene in every case.
+
+| Component | Inventory files | Component LOC | Average Code Health | Hotspots |
+|---|---:|---:|---:|---:|
+| AC01 - Uncertainty Orchestration | 2 | 2540 | 2.51 | 2 |
+| AC02 - Uncertainty Models | 34 | 2374 | 8.34 | 0 |
+| AC03 - Uncertainty Management | 5 | 911 | 8.14 | 0 |
+| AC04 - Correlation and Histograms | 6 | 1011 | 8.48 | 0 |
+| AC05 - Configuration and Helpers | 7 | 2220 | 7.73 | 1 |
+| AC06 - Smearing and Resolution | 4 | 1283 | 6.07 | 1 |
+| AC07 - Scientific Visualisation | 24 | 6567 | 5.52 | 1 |
+| AC08 - Input Preparation | 89 | 7307 | 8.91 | 0 |
+| AC09 - Tests and Examples | 8 | 1300 | 7.75 | 2 |
+
+The language summary covers 192 files and 25,526 lines (39 C++, 106 Python, 47 C). Component totals cover 25,513 lines, while the 179 file records sum to 24,857 lines. The 656-line difference between component and file totals occurs in AC03 (42), AC05 (236), AC07 (182) and AC08 (196). The API does not establish individual assignments for the 13 absent paths. Zero unmapped files applies to the reported inventory. The local 190/192 figure remains a pattern-based estimate.
+
+Average Code Health was 6.99 and Hotspot Code Health was 3.36, rounded from the API. Of seven hotspots, two also carried both reported offboarding risks. Review `Root/JetUncertaintiesTool.cxx` (1.82) and `util/MakeUncertaintyPlots.cxx` (1.63) first. CodeScene reports 46% change coupling between them. This is historical co-change evidence. It does not establish a runtime dependency. The dashboard reports insufficient history to prioritise technical debt.
