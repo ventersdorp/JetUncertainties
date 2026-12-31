@@ -49,3 +49,9 @@ The Sum of Couplings screenshots supply nine more matching stems when combined w
 The evidence leaves `JetUncertaintiesDict.h` and `ResolutionHelper.cxx` without confirmed counterparts. One of the 30 header-directory entries remains unidentified. Do not assume it is `ResolutionHelper.h`.
 
 For a functional analysis, keep each confirmed pair together provisionally. Separate directory components would place all 28 pairs across a boundary solely because of file layout. No component definitions were applied.
+
+### Framework integration candidate
+
+On 31 December 2026 the Architectural Component Editor listed one file in `JetUncertainties/src/components/`, `JetUncertainties_entries.cxx`. The screenshot covers this subdirectory only. It does not show whether `src/` contains other entries.
+
+The path and filename suggest framework registration. The directory name alone does not establish a separate architectural responsibility. Retain the file as a candidate for framework integration and defer a separate CodeScene component until there is evidence that tracking registration changes independently would help the analysis. No mapping was applied.
