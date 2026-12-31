@@ -1,0 +1,11 @@
+# Refactoring priorities in JetUncertainties
+
+CodeScene Cloud project 88825, configured branch `main`. The dashboard dates the analysis to 30 December 2026 at 00:48 UTC. The exact analysed revision is unverified.
+
+## Technical Debt Friction
+
+On 31 December 2026, Code → Technical Debt → Technical Debt Friction reported insufficient commit history to analyse technical debt. The dashboard had also reported insufficient data for Prioritized Technical Debt. The friction view showed the full Code Health range (1–10), a commit threshold of 0 and no path or owner filter.
+
+CodeScene supplied no friction ranking. The system score of 6.98 (Problematic) measures Code Health. The grey map cannot establish that friction is absent. The warning provides no minimum commit count or historical window.
+
+The [hotspot and X-Ray findings](2026-12-30-hotspots-xray.md) and [change coupling results](2026-12-30-change-coupling.md) support reviewing `Root/JetUncertaintiesTool.cxx` first. This is an interpretation of those findings. The Technical Debt Friction view could neither confirm nor challenge that priority.
