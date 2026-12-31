@@ -424,3 +424,9 @@ The same path test as above found 190 distinct local matches (98.96%) and 179 di
 ### AC05 extension
 
 On 31 December 2026 at 21:48 the editor showed the original eight AC05 paths and `JetUncertainties/util/OptionHelper.h` as the ninth. The operator manually confirmed that the project still reported nine components after the update. The count alone cannot verify individual saved paths. The extension brings the recorded configuration to 44 patterns. The 19 additions to AC07, 11 to AC08 and three to AC09 remain proposed.
+
+### AC07 extension
+
+On 31 December 2026 the editor screenshots showed the nine original Scientific Visualisation patterns and all 19 proposed additions. These comprise seven files in `CommonScripts/`, three in `atlasstyle/` and nine in `code/`, all under `testingMacros/`. This brings AC07 to 28 patterns and the recorded project total to 63.
+
+The operator manually confirmed that CodeScene still reported nine architectural components after the update. The screenshots establish the entries before saving. The component count alone cannot confirm persistence of each path or its inclusion in an analysis. Eleven AC08 additions and three AC09 additions remain proposed.
