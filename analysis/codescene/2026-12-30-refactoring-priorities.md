@@ -505,3 +505,50 @@ This order is an engineering assessment based on change frequency, health, knowl
 5. **AC05, configuration classification.** Check `isGroup`, `isComponent` and `isCompGroup` together on valid and ambiguous configurations. The first two have CC 4 each. Prefer focused tests over structural changes. Review the enum implementation (63%) and AC02's `PerJetFlavourUncertaintyComponent.cxx` (52%) when changing classification.
 
 Only the AC01 and AC07 implementations carry offboarding flags. CodeScene estimates 32.6% and 25.9% remaining knowledge respectively if the two leading active contributors leave. Pair a second maintainer on each numerical regression fixture and have them reproduce the reference output independently. These estimates are model outputs. Coupling percentages describe historical co-change and do not establish runtime dependencies.
+
+### Session 7.32 | Architectural change coupling
+
+**Review the AC01–AC05 configuration boundary first.** The AC01–AC02 boundary has the most reported pairs (17), but six of nine joint changes to `Root/ConfigHelper.cxx` and `Root/JetUncertaintiesTool.cxx` occurred in commits touching at most ten paths. This is the largest such count among the reported cross-component pairs. The tool includes the helper and constructs it at lines 585 and 607 of [JetUncertaintiesTool.cxx](https://github.com/ventersdorp/JetUncertainties/blob/30dc850/Root/JetUncertaintiesTool.cxx#L585). Test configuration parsing, enum conversion and group construction together before separating these responsibilities.
+
+#### Distinct file pairs by component
+
+CodeScene project 88825, 31 December 2026 at 22:14:52 UTC. The upper triangle counts pairs once. The diagonal counts pairs within each component. Zero means no link was returned. These are counts of file pairs, not component coupling percentages.
+
+| ID | AC01 | AC02 | AC03 | AC04 | AC05 | AC06 | AC07 | AC08 | AC09 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| AC01 | 1 | 17 | 7 | 8 | 12 | 1 | 8 | 0 | 2 |
+| AC02 | · | 7 | 11 | 9 | 11 | 0 | 9 | 0 | 0 |
+| AC03 | · | · | 3 | 8 | 7 | 0 | 5 | 0 | 0 |
+| AC04 | · | · | · | 2 | 10 | 0 | 7 | 0 | 0 |
+| AC05 | · | · | · | · | 13 | 0 | 11 | 0 | 0 |
+| AC06 | · | · | · | · | · | 1 | 0 | 0 | 0 |
+| AC07 | · | · | · | · | · | · | 6 | 0 | 0 |
+| AC08 | · | · | · | · | · | · | · | 0 | 0 |
+| AC09 | · | · | · | · | · | · | · | · | 0 |
+
+The 179 file records yielded 321 directed entries. Sorting each pair by full path and removing reciprocal duplicates left 176 pairs involving 34 paths. Of these, 143 crossed boundaries and 33 stayed within a component. At a minimum reported degree of 50%, the counts were 89 and 33. The API reports the stronger of same-commit and across-commit coupling. The [earlier filtered UI extract](2026-12-30-change-coupling.md) uses different selection criteria and cannot serve as a trend baseline.
+
+**Inventory qualification.** Three paths absent as standalone file records appear as labelled partners in 31 pairs. These are `JetUncertainties/UncertaintyEnum.h` (AC05), `JetUncertainties/UncertaintySet.h` (AC03) and `testingMacros/python_scripts/Make4DCorrelationMatrix.py` (AC07). This supplies component evidence for three of the 13 previously unresolved paths. Restricting both ends to standalone records leaves 123 cross-component and 22 internal pairs.
+
+#### Sensitivity to broad commits
+
+At [30dc850](https://github.com/ventersdorp/JetUncertainties/tree/30dc850b98372814084c9c0a3a8a38342e42d404), enumerate `git log --no-merges --format=@@%h --name-only 30dc850`. For each of 93 commits, collect distinct non-empty paths. Count the commits containing both exact paths, without following renames. This independent check uses all reachable non-merge history, separate from CodeScene's percentage calculation.
+
+| File A | File B | CodeScene | Joint commits | Joint commits with ≤10 paths |
+|---|---|---:|---:|---:|
+| `Root/ClosebyUncertaintyComponent.cxx` | `Root/PunchthroughUncertaintyComponent.cxx` | 100% | 5 | 0 |
+| `testingMacros/python_scripts/CorrelationMatrixHelpers.py` | `testingMacros/python_scripts/Make4DCorrelationMatrix.py` | 100% | 5 | 0 |
+| `JetUncertainties/UncertaintyComponent.h` | `JetUncertainties/UncertaintyHistogram.h` | 85% | 6 | 1 |
+| `JetUncertainties/JetUncertaintiesTool.h` | `Root/JetUncertaintiesTool.cxx` | 79% | 16 | 8 |
+| `Root/JetUncertaintiesTool.cxx` | `Root/UncertaintyEnum.cxx` | 59% | 11 | 4 |
+| `Root/ConfigHelper.cxx` | `Root/JetUncertaintiesTool.cxx` | 48% | 9 | 6 |
+| `Root/JetUncertaintiesTool.cxx` | `util/MakeUncertaintyPlots.cxx` | 46% | 9 | 1 |
+
+All 143 cross-component pairs share at least one non-merge commit. Restricting commits to at most 5, 10 or 20 paths leaves 12, 39 or 79 pairs respectively. The configuration pair leads at 10 and 20 paths. At five paths no pair exceeds two shared commits. These exploratory thresholds cannot distinguish coordinated maintenance from incidental edits. Selection of pairs by CodeScene, common commits across pairs and small counts preclude a claim of statistical significance from this comparison.
+
+#### Implications for the component boundaries
+
+- **AC02 and AC07.** Both 100% pairs share only broad commits. The plotting script explicitly imports `CorrelationMatrixHelpers`. The equal percentage for Closeby and Punchthrough alone gives no reason to merge those models.
+- **AC03 and AC04.** The 85% header link has a structural explanation. [UncertaintyComponent.h](https://github.com/ventersdorp/JetUncertainties/blob/30dc850/JetUncertainties/UncertaintyComponent.h#L9) includes the histogram header and declares two histogram pointers. Check histogram validity and ownership when changing that interface.
+- **AC01 and AC07.** The plotter includes the tool header. Only one of nine joint implementation changes survives the ten-path limit. Protect numerical output with regression fixtures while retaining separate implementations.
+- **AC06, AC08 and AC09.** AC06 has one internal pair and one external link to AC01. AC08 has no returned pairs despite 89 records. Both AC09 links connect `util/testTool.cxx` to AC01. Sparse co-change cannot establish independence or test adequacy. The 143/176 share also lacks a size-adjusted baseline for judging modularity.
