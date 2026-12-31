@@ -29,3 +29,13 @@ The project links to the Architectural Component Editor. Before adopting a direc
 On 31 December 2026, the editor showed five directories under the repository node `JetUncertainties/` with the commit frequency filter set to zero. These were `JetUncertainties/`, `Root/`, `src/`, `testingMacros/` and `util/`. The outer name identifies the repository. The inner directory of the same name contains headers.
 
 The editor suggested `JetUncertainties/**` at repository level. Assigning that pattern alone to one component would group all five directories together and prevent comparison between them. The editor also offers custom patterns and allows further patterns to be added to an existing component. This provides a way to group related headers and implementations. The screenshots show no component assignment.
+
+### Implementation directory
+
+On 31 December 2026 the editor displayed 20 named C++ files and “...and 9 other items” under `JetUncertainties/Root/`. The generated pattern was outside the screenshot.
+
+The 20 visible files comprise 14 names ending in `UncertaintyComponent.cxx`, two tools (`JetUncertaintiesTool.cxx` and `FFJetSmearingTool.cxx`), three helpers (`ConfigHelper.cxx`, `Helpers.cxx` and `JetHelpers.cxx`) and `CorrelationMatrix.cxx`.
+
+The earlier Sum of Couplings table identifies nine additional files under `Root/` that fit the alphabetical continuation of the listing. They are `PtUncertaintyComponent.cxx`, `PunchthroughUncertaintyComponent.cxx`, `ResolutionHelper.cxx`, `UncertaintyComponent.cxx`, `UncertaintyEnum.cxx`, `UncertaintyGroup.cxx`, `UncertaintyHistogram.cxx`, `UncertaintySet.cxx` and `ValidityHistogram.cxx`. Their correspondence to the nine hidden entries is inferred.
+
+A single Root component would hide relationships such as the 76% by-commit coupling between `UncertaintyComponent.cxx` and `ValidityHistogram.cxx` in the component-level view. Compare the header listing before deciding which files belong together. Filename similarities alone do not establish architectural boundaries.
