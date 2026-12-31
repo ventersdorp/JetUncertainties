@@ -420,3 +420,7 @@ The CMake component and dictionary targets, the dictionary header and selection.
 | Total | 43 | 34 | 190/192 | 179/179 |
 
 The same path test as above found 190 distinct local matches (98.96%) and 179 distinct MCP matches, with no overlaps in either set. All 77 proposed patterns match locally. Seven have no match in the older inventory. These are the four previously identified exact paths plus CommonScripts/atlasStyleMacro.py and the two atlasstyle headers. The 192-file denominator omits shell scripts, XML and binary data. The existing AC08 recursive rule also reaches five shell scripts and a ROOT file in the unfiltered tree. No new rules have been applied or analysed in CodeScene.
+
+### AC05 extension
+
+On 31 December 2026 at 21:48 the editor showed the original eight AC05 paths and `JetUncertainties/util/OptionHelper.h` as the ninth. The operator manually confirmed that the project still reported nine components after the update. The count alone cannot verify individual saved paths. The extension brings the recorded configuration to 44 patterns. The 19 additions to AC07, 11 to AC08 and three to AC09 remain proposed.
