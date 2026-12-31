@@ -85,3 +85,11 @@ The distribution shows concentrated historical authorship even though the file f
 The Bus Factor page under Simulations → Offboarding displayed “Analysis Disabled”. CodeScene attributed the restriction to administrator settings. No simulation ran and no numerical bus factor or projected change in code familiarity was available.
 
 The dashboard attributes 72% of the project’s code to two developers. That figure describes historical authorship. It cannot establish how much knowledge would remain if either or both left, or how many departures would make the project unmaintainable.
+
+## Coordination Needs map, 31 December 2026
+
+Team Dynamics → Individuals → Coordination Needs shows 192 files with the commit threshold at 0 and no path or owner filter. The dashboard counts put 22 of 192 files (11.5%) in Medium, the highest category observed. No files fall in High.
+
+Several orange (Medium) circles appear in `Root`, `util` and the `JetUncertainties` header folder. Pale circles (None) predominate in `CommonScripts`, `Final2012` and `Moriond2016`. These same groups showed many knowledge islands. A single author can work on a file without coordinating edits with others, yet leave few other contributors familiar with it.
+
+The largest circle in `Root` appears orange. Its position matches the earlier view of `Root/JetUncertaintiesTool.cxx`, but the panel still shows System. Select the file to verify the classification. The overview alone cannot establish a relationship between technical complexity and coordination across the project.
