@@ -92,4 +92,17 @@ Team Dynamics → Individuals → Coordination Needs shows 192 files with the co
 
 Several orange (Medium) circles appear in `Root`, `util` and the `JetUncertainties` header folder. Pale circles (None) predominate in `CommonScripts`, `Final2012` and `Moriond2016`. These same groups showed many knowledge islands. A single author can work on a file without coordinating edits with others, yet leave few other contributors familiar with it.
 
-The largest circle in `Root` appears orange. Its position matches the earlier view of `Root/JetUncertaintiesTool.cxx`, but the panel still shows System. Select the file to verify the classification. The overview alone cannot establish a relationship between technical complexity and coordination across the project.
+### Selected file and combined assessment
+
+The selected path and metrics panel identify `Root/JetUncertaintiesTool.cxx`. Its orange fill matches Medium. It is one of 22 files in the highest coordination category observed in this analysis. The commit threshold remains 0 and the map shows 192 files.
+
+| Evidence | Finding |
+|---|---|
+| [Hotspot and X-Ray](2026-12-30-hotspots-xray.md) | Code Health declined from 1.86 to 1.82. Cyclomatic complexity reached 103 in `initialize` and 77 in `buildUncertaintyComponent`. |
+| [Change coupling](2026-12-30-change-coupling.md) | 204 cumulative co-changes, the highest reported count |
+| Coordination Needs panel | 2,327 lines, 7 commits in one year, 21 recorded authors, 53% main author share and fragmentation of 0.68 |
+| Knowledge Risks | Multiple Active Developers. The displayed 0% by former contributors remains inconclusive because none are configured. |
+
+The file warrants early review because its most complex methods also changed frequently and the file often changed alongside others. Start with `initialize`, then `buildUncertaintyComponent`. For each proposed change, identify who can independently review the scientific behaviour and which related components need regression checks.
+
+Medium coordination needs indicate overlap in contributors’ work. The evidence does not establish coordination failures, a single-person dependency or a project-wide correlation between complexity and coordination.
