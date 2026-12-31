@@ -62,3 +62,20 @@ The selected file has a white fill in Knowledge Risks, indicating Multiple Activ
 Fragmentation indicates how widely contributors share development work. The value 0.68 is an index. It does not quantify the percentage of knowledge shared. The 21 recorded authors cannot be treated as 21 current maintainers. The project has no configured former contributors, so the 0% figure remains inconclusive.
 
 The [Code Health score of 1.82](2026-12-30-hotspots-xray.md) and [204 cumulative couplings](2026-12-30-change-coupling.md) still warrant technical review. The file does not meet the knowledge island criterion. The summary leaves open how the remaining 47% is distributed among the other 20 authors.
+
+## Authors treemap for Root/JetUncertaintiesTool.cxx, 31 December 2026
+
+Three author entries account for approximately 78% of historical contributions to this file. The second and third entries together account for about 25 percentage points, just over half of the 47% outside the leading entry.
+
+| Author entries in descending order | Share | Evidence |
+|---|---:|---|
+| First | 53% | File metrics panel |
+| Second | ≈14% | Treemap area |
+| Third | ≈11% | Treemap area |
+| Fourth | ≈5% | Treemap area |
+| Fifth | ≈5% | Treemap area |
+| Remaining 16 combined | ≈12% | Residual area |
+
+Each estimate uses the rectangle’s area divided by the full chart area (approximately 509 × 509 pixels), rounded to a whole percentage. The first rectangle occupies about 53% of the chart, consistent with the panel. The screenshot supplies no exact numerical breakdown for the other entries.
+
+The distribution shows concentrated historical authorship even though the file falls below the knowledge island threshold. Author entries may include shared identities. The chart cannot establish how many people can maintain the file today. The dashboard’s 72% for two developers covers the project as a whole and cannot be substituted for this file’s distribution.
