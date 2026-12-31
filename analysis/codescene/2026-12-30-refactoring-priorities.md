@@ -194,3 +194,15 @@ On 31 December 2026 at 21:11, the editor listed six explicit paths under `AC03 -
 | `JetUncertainties/Root/UncertaintySet.cxx` | `JetUncertainties/JetUncertainties/UncertaintySet.h` |
 
 AC03 includes the base class. The AC02 patterns require a prefix before `UncertaintyComponent`, so they exclude both base-class files. At 21:12 the configuration page confirmed a successful update and showed four architectural components, up from three. The screenshots establish the configuration change. They provide no new component metrics.
+
+### AC04 configuration and save
+
+At 21:15 on 31 December 2026, the editor listed six paths under `AC04 - Correlation and Histograms`.
+
+| Implementation | Header |
+|---|---|
+| `JetUncertainties/Root/CorrelationMatrix.cxx` | `JetUncertainties/JetUncertainties/CorrelationMatrix.h` |
+| `JetUncertainties/Root/UncertaintyHistogram.cxx` | `JetUncertainties/JetUncertainties/UncertaintyHistogram.h` |
+| `JetUncertainties/Root/ValidityHistogram.cxx` | `JetUncertainties/JetUncertainties/ValidityHistogram.h` |
+
+At 21:16 CodeScene displayed “Project updated successfully!” and reported five architectural components, up from four. The explicit paths keep the correlation calculation separate from the plotting utility `util/MakeCorrelationMatrixPlots.cxx`. The confirmation page provides no component-level measurements.
