@@ -50,3 +50,15 @@ The screenshot confirms the first eight pairs in the table above, with unchanged
 | Involving `Root/CorrelationMatrix.cxx` | 5 | 4 |
 
 The filter hid ten pairs. The only remaining partner of `JetUncertaintiesTool.cxx` is `UncertaintyEnum.cxx` (50%, 16 average revisions). Four pairs involving `CorrelationMatrix.cxx` remain at 76%, 71%, 62% and 62%. Their average revision counts range from seven to eight. The change in which file appears most connected reflects the display threshold. It provides no evidence of a change to the software or its history.
+
+## Month and Year trends at 50%, 31 December 2026
+
+Both screenshots show By Commits, a 50% minimum, no overlay and the same six exclusions. The eight file pairs, their displayed coupling percentages and average revision counts match across both views.
+
+| Trend shown by the connecting lines | Month | Year |
+|---|---:|---:|
+| Stable (yellow) | 8 | 8 |
+| Increasing (red) | 0 | 0 |
+| Decreasing (blue) | 0 | 0 |
+
+For example, the link between `Root/CorrelationMatrix.cxx` and `util/MakeCorrelationMatrixPlots.cxx` shows 71% coupling and seven average revisions. Its yellow line indicates a stable trend in both views. The screenshots do not establish that the historical percentage was exactly 71% at each earlier date. The ten pairs hidden by the 50% filter are outside this comparison.
