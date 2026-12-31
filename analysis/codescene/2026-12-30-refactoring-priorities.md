@@ -39,3 +39,13 @@ The 20 visible files comprise 14 names ending in `UncertaintyComponent.cxx`, two
 The earlier Sum of Couplings table identifies nine additional files under `Root/` that fit the alphabetical continuation of the listing. They are `PtUncertaintyComponent.cxx`, `PunchthroughUncertaintyComponent.cxx`, `ResolutionHelper.cxx`, `UncertaintyComponent.cxx`, `UncertaintyEnum.cxx`, `UncertaintyGroup.cxx`, `UncertaintyHistogram.cxx`, `UncertaintySet.cxx` and `ValidityHistogram.cxx`. Their correspondence to the nine hidden entries is inferred.
 
 A single Root component would hide relationships such as the 76% by-commit coupling between `UncertaintyComponent.cxx` and `ValidityHistogram.cxx` in the component-level view. Compare the header listing before deciding which files belong together. Filename similarities alone do not establish architectural boundaries.
+
+### Header and implementation comparison
+
+On 31 December 2026 the editor listed 20 headers and reported 10 further items under `JetUncertainties/JetUncertainties/`. Of the 20 visible headers, 19 share a filename stem with a visible implementation in `JetUncertainties/Root/`. For example, both lists show `JetUncertaintiesTool` and `CorrelationMatrix` with their respective extensions.
+
+The Sum of Couplings screenshots supply nine more matching stems when combined with the editor listings. These are `PtMassEtaUncertaintyComponent`, `PtUncertaintyComponent`, `PunchthroughUncertaintyComponent`, `UncertaintyComponent`, `UncertaintyEnum`, `UncertaintyGroup`, `UncertaintyHistogram`, `UncertaintySet` and `ValidityHistogram`. This establishes 28 same-name pairs across the supplied views. It does not establish that each pair changed together.
+
+The evidence leaves `JetUncertaintiesDict.h` and `ResolutionHelper.cxx` without confirmed counterparts. One of the 30 header-directory entries remains unidentified. Do not assume it is `ResolutionHelper.h`.
+
+For a functional analysis, keep each confirmed pair together provisionally. Separate directory components would place all 28 pairs across a boundary solely because of file layout. No component definitions were applied.
