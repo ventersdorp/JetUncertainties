@@ -356,3 +356,67 @@ All 43 patterns match locally. Four exact paths have no match in the older API i
 - `util/OptionHelper.h`
 
 All 30 local Root implementations are covered. Review dictionary and registration files separately from shared option handling. Inspect remaining scripts and macros by responsibility before extending the mapping. A blanket testingMacros rule would overlap AC07, AC08 and AC09. No reanalysis was triggered.
+
+### Responsibility review of the 36 unassigned files
+
+Static review of [the local baseline](https://github.com/ventersdorp/JetUncertainties/tree/bf6ab05c997284cf82d651a204b71d3e69ca5487) supports 34 additions to the nine saved components. No programs were run. The table gives proposed CodeScene paths, each to be added separately. The last two rows document deliberate exceptions.
+
+| Destination | Exact path | Source evidence |
+|---|---|---|
+| AC05 | `JetUncertainties/util/OptionHelper.h` | Supplies options to MakeUncertaintyPlots.cxx and testResolution.cxx. |
+| AC07 | `JetUncertainties/testingMacros/CommonScripts/BandUtils.py` | Builds variation bands from graphs. |
+| AC07 | `JetUncertainties/testingMacros/CommonScripts/FormattingUtils.py` | Formats, rescales and draws graphs. |
+| AC07 | `JetUncertainties/testingMacros/CommonScripts/JESUncertainty_GraphUtils.py` | Filters low-statistics graph points and converts graph data. |
+| AC07 | `JetUncertainties/testingMacros/CommonScripts/JESUncertainty_RatioUtils.py` | Computes graph ratios and variation envelopes. |
+| AC07 | `JetUncertainties/testingMacros/CommonScripts/RatioUtils.py` | Builds ratio and delta graphs. |
+| AC07 | `JetUncertainties/testingMacros/CommonScripts/atlasStyleMacro.py` | Sets ROOT pad and graph style. |
+| AC07 | `JetUncertainties/testingMacros/CommonScripts/prettyPalette.py` | Creates a gradient colour palette. |
+| AC07 | `JetUncertainties/testingMacros/atlasstyle/AtlasLabels.C` | Draws labels and annotations. |
+| AC07 | `JetUncertainties/testingMacros/atlasstyle/AtlasLabels.h` | Declares the label functions. |
+| AC07 | `JetUncertainties/testingMacros/atlasstyle/AtlasStyle.h` | Declares ROOT styling functions. |
+| AC07 | `JetUncertainties/testingMacros/code/CompareCorrelations.C` | Computes correlations and prints comparison canvases. |
+| AC07 | `JetUncertainties/testingMacros/code/MakeMultijetPlots.C` | Plots multijet uncertainties. |
+| AC07 | `JetUncertainties/testingMacros/code/MakeMultijetPlots_Njets.C` | Plots multijet uncertainties by jet count. |
+| AC07 | `JetUncertainties/testingMacros/code/MakeUJUncertaintyPlots.C` | Draws large-jet uncertainty curves. |
+| AC07 | `JetUncertainties/testingMacros/code/ProduceJESUncPlots.C` | Writes component and total uncertainty graphs. |
+| AC07 | `JetUncertainties/testingMacros/code/ProduceJESUncPlotsByCategory.C` | Writes category-specific ROOT graphs. |
+| AC07 | `JetUncertainties/testingMacros/code/ProduceReductionPlots.C` | Draws reduction comparisons. |
+| AC07 | `JetUncertainties/testingMacros/code/PropagateJES.C` | Propagates JES variations and prints comparison plots. |
+| AC07 | `JetUncertainties/testingMacros/code/test-UJU.cpp` | Produces slice PDFs and optionally diagnoses gamma-jet shifts. |
+| AC08 | `JetUncertainties/testingMacros/python_scripts/AddEmptyComponent.py` | Writes placeholder component histograms. |
+| AC08 | `JetUncertainties/testingMacros/python_scripts/ChangeHistoRange.py` | Rewrites histogram ranges. |
+| AC08 | `JetUncertainties/testingMacros/python_scripts/CombineRootAndConfigFilesAfterReduction.py` | Combines ROOT and configuration files after reduction for subsequent use. |
+| AC08 | `JetUncertainties/testingMacros/python_scripts/CombineRootFiles.py` | Merges histograms and checks duplicate keys. |
+| AC08 | `JetUncertainties/testingMacros/python_scripts/ConvertOldHistosToNewHistos.py` | Converts legacy histograms. |
+| AC08 | `JetUncertainties/testingMacros/python_scripts/ConvertOldUJHistosToNewHistos.py` | Converts legacy histograms and writes validity histograms. |
+| AC08 | `JetUncertainties/testingMacros/python_scripts/ExtractComponent.py` | Extracts a named component to a ROOT file. |
+| AC08 | `JetUncertainties/testingMacros/python_scripts/MakeTH3DFromTH2Ds.py` | Assembles 3D histograms from 2D inputs. |
+| AC08 | `JetUncertainties/testingMacros/python_scripts/StripComponent.py` | Removes components when rewriting a ROOT file. |
+| AC08 | `JetUncertainties/testingMacros/python_scripts/SwapComponents.py` | Replaces or adds component histograms. |
+| AC08 | `JetUncertainties/testingMacros/python_scripts/SwitchComponentName.py` | Renames histogram keys. |
+| AC09 | `JetUncertainties/testingMacros/code/StressTest.C` | Reads an event tree and prints per-jet uncertainties. |
+| AC09 | `JetUncertainties/testingMacros/python_scripts/CompareRootFiles.py` | Reports missing keys and writes differences exceeding 1e-4 in magnitude. |
+| AC09 | `JetUncertainties/testingMacros/random_stuff/TestJESUnc.C` | Exercises an uncertainty lookup and prints the result. |
+| Framework exception | `JetUncertainties/JetUncertainties/JetUncertaintiesDict.h` | Includes both tool headers for the ROOT dictionary. |
+| Framework exception | `JetUncertainties/src/components/JetUncertainties_entries.cxx` | Registers both tools with DECLARE_COMPONENT. |
+
+Assign by primary use. AC05 includes shared option handling across the plotting and test programs. AC07 includes graph preparation as well as rendering. In particular, the active main routine of test-UJU.cpp produces plots. AC08 includes transformations that prepare reusable ROOT inputs. CompareRootFiles.py instead checks agreement, so it belongs with validation in AC09. These are proposed analytical boundaries, not claims about runtime dependencies.
+
+The CMake component and dictionary targets, the dictionary header and selection.xml link both registration files to JetUncertaintiesTool and CP::FFJetSmearingTool. Assigning them exclusively to AC01 or AC06 would obscure that shared role. Keep both visible as framework exceptions unless a separate integration analysis is needed. Neither occurs in the older MCP inventory.
+
+#### Projected counts after adding 34 exact paths
+
+| Component | Saved patterns | Proposed additions | Local matched | Older MCP paths matched |
+|---|---:|---:|---:|---:|
+| AC01 | 2 | 0 | 2 | 2 |
+| AC02 | 2 | 0 | 34 | 34 |
+| AC03 | 6 | 0 | 6 | 5 |
+| AC04 | 6 | 0 | 6 | 6 |
+| AC05 | 8 | 1 | 9 | 7 |
+| AC06 | 4 | 0 | 4 | 4 |
+| AC07 | 9 | 19 | 28 | 24 |
+| AC08 | 1 | 11 | 93 | 89 |
+| AC09 | 5 | 3 | 8 | 8 |
+| Total | 43 | 34 | 190/192 | 179/179 |
+
+The same path test as above found 190 distinct local matches (98.96%) and 179 distinct MCP matches, with no overlaps in either set. All 77 proposed patterns match locally. Seven have no match in the older inventory. These are the four previously identified exact paths plus CommonScripts/atlasStyleMacro.py and the two atlasstyle headers. The 192-file denominator omits shell scripts, XML and binary data. The existing AC08 recursive rule also reaches five shell scripts and a ROOT file in the unfiltered tree. No new rules have been applied or analysed in CodeScene.
