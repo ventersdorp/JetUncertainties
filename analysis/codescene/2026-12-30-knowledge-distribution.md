@@ -32,7 +32,7 @@ CodeScene rates Knowledge Distribution as Healthy but flags Knowledge Islands fo
 
 ## Interpretation
 
-A knowledge island can have several contributors if one wrote most of the code. This explains how the knowledge island count can exceed the single-author count. The 43% figure measures a share of code. The 131 islands are a count of files. The Knowledge Risks map shows 192 files, matching the coordination total. The dashboard’s 131 knowledge islands therefore represent 68.2% of the files shown.
+A knowledge island can have several contributors if one contributed at least 95% of the code under the [CodeScene Cloud definition](https://codescene.io/docs/terminology/codescene-terminology.html). This explains how the knowledge island count can exceed the single-author count. The 43% figure measures a share of code. The 131 islands are a count of files. The Knowledge Risks map shows 192 files, matching the coordination total. The dashboard’s 131 knowledge islands therefore represent 68.2% of the files shown.
 
 Authorship concentration warrants checking whether other maintainers can review and modify the affected files. Git attribution alone cannot establish who understands the code or whether losing two contributors would make it unmaintainable. The dashboard reports no knowledge islands in complex hotspots. It does not identify individual files in that category, so the status of `Root/JetUncertaintiesTool.cxx` requires a file-level check.
 
@@ -44,4 +44,21 @@ The system view under Team Dynamics → Individuals → Knowledge Risks shows 19
 
 Yellow circles predominate in several groups of scripts, including `CommonScripts`, `Final2012` and `Moriond2016`. In `Root`, most of the larger circles are white, with yellow circles concentrated among smaller files. The `util` and `JetUncertainties` groups contain both colours. These are visual observations. The overview does not give exact counts by folder.
 
-The map is consistent with knowledge islands accounting for a greater share of files than of code. It does not establish which scripts are still maintained or identify the authorship category of `Root/JetUncertaintiesTool.cxx` by name. The next check is to select that file directly and compare its classification with its [Code Health and X-Ray results](2026-12-30-hotspots-xray.md).
+The map is consistent with knowledge islands accounting for a greater share of files than of code. It does not establish which scripts are still maintained or identify the authorship category of `Root/JetUncertaintiesTool.cxx` by name.
+
+## File check for Root/JetUncertaintiesTool.cxx, 31 December 2026
+
+The selected file has a white fill in Knowledge Risks, indicating Multiple Active Developers. The commit threshold is 0 and the owner and path filters are empty. The main author’s 53% share falls below the documented 95% knowledge island threshold.
+
+| File metric | Displayed value |
+|---|---:|
+| Authors | 21 |
+| Main author share | 53% |
+| Fragmentation | 0.68 |
+| Code by former contributors | 0% |
+| Commits over one year | 7 |
+| Lines of code | 2,327 |
+
+Fragmentation indicates how widely contributors share development work. The value 0.68 is an index. It does not quantify the percentage of knowledge shared. The 21 recorded authors cannot be treated as 21 current maintainers. The project has no configured former contributors, so the 0% figure remains inconclusive.
+
+The [Code Health score of 1.82](2026-12-30-hotspots-xray.md) and [204 cumulative couplings](2026-12-30-change-coupling.md) still warrant technical review. The file does not meet the knowledge island criterion. The summary leaves open how the remaining 47% is distributed among the other 20 authors.
