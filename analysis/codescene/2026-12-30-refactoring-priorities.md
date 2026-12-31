@@ -9,3 +9,11 @@ On 31 December 2026, Code → Technical Debt → Technical Debt Friction reporte
 CodeScene supplied no friction ranking. The system score of 6.98 (Problematic) measures Code Health. The grey map cannot establish that friction is absent. The warning provides no minimum commit count or historical window.
 
 The [hotspot and X-Ray findings](2026-12-30-hotspots-xray.md) and [change coupling results](2026-12-30-change-coupling.md) support reviewing `Root/JetUncertaintiesTool.cxx` first. This is an interpretation of those findings. The Technical Debt Friction view could neither confirm nor challenge that priority.
+
+## Refactoring Targets
+
+On 31 December 2026, Code → Technical Debt → Refactoring Targets reported “No architectural components defined”. The view showed the full Code Health range (1–10), a commit threshold of 0 and no path or owner filter.
+
+The legend distinguishes recommended refactoring targets from local refactoring opportunities. CodeScene says that local opportunities require defined architectural components and a new analysis. The warning does not explain whether any system-wide targets qualify. No recommended target is clearly marked in the visible portion of the map.
+
+The map therefore provides no independent confirmation of the proposed first review candidate. The missing component definitions and the insufficient history reported under Technical Debt Friction are separate limitations. No configuration changes or analysis reruns were made.
