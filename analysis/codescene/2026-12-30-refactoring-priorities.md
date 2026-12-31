@@ -479,3 +479,29 @@ The authenticated CodeScene results for project 88825 at 22:14:52 UTC identify r
 The language summary covers 192 files and 25,526 lines (39 C++, 106 Python, 47 C). Component totals cover 25,513 lines, while the 179 file records sum to 24,857 lines. The 656-line difference between component and file totals occurs in AC03 (42), AC05 (236), AC07 (182) and AC08 (196). The API does not establish individual assignments for the 13 absent paths. Zero unmapped files applies to the reported inventory. The local 190/192 figure remains a pattern-based estimate.
 
 Average Code Health was 6.99 and Hotspot Code Health was 3.36, rounded from the API. Of seven hotspots, two also carried both reported offboarding risks. Review `Root/JetUncertaintiesTool.cxx` (1.82) and `util/MakeUncertaintyPlots.cxx` (1.63) first. CodeScene reports 46% change coupling between them. This is historical co-change evidence. It does not establish a runtime dependency. The dashboard reports insufficient history to prioritise technical debt.
+
+### Session 7.31 | Architectural hotspots
+
+The 31 December 2026 snapshot at 22:14:52 UTC reports seven hotspots in five components. The table combines the file inventory with CodeScene's first recommendation per file. Commits count modifications during the 12-month analysis period. Lead share measures the main author's share of added lines. CC denotes cyclomatic complexity of the named function. Recommendations are ranked within each file.
+
+| Component | Repository path | Health / 10 | Commits | Authors | Lead share | Offboarding risk | First function (CC) |
+|---|---|---:|---:|---:|---:|---|---|
+| AC01 | `Root/JetUncertaintiesTool.cxx` | 1.82 | 7 | 21 | 53% | Yes | `buildUncertaintyComponent` (77) |
+| AC09 | `util/FFJetSmearingTool_MyExample.cxx` | 7.42 | 6 | 7 | 71% | No | `main` (56) |
+| AC01 | `JetUncertainties/JetUncertaintiesTool.h` | 10.00 | 4 | 16 | 52% | No | None returned |
+| AC07 | `util/MakeUncertaintyPlots.cxx` | 1.63 | 3 | 11 | 57% | Yes | `setPileupShiftsForYear` (15) |
+| AC05 | `Root/ConfigHelper.cxx` | 8.96 | 2 | 10 | 67% | No | `isGroup` (4) |
+| AC06 | `Root/FFJetSmearingTool.cxx` | 4.38 | 2 | 10 | 66% | No | `applyCorrection` (45) |
+| AC09 | `util/testResolution.cxx` | 8.54 | 2 | 4 | 93% | No | `test1` (31) |
+
+#### Review order and proposed regression checks
+
+This order is an engineering assessment based on change frequency, health, knowledge concentration and the responsibilities observed at [30dc850](https://github.com/ventersdorp/JetUncertainties/tree/30dc850b98372814084c9c0a3a8a38342e42d404). The checks below have yet to be run.
+
+1. **AC01, component construction.** Start with [buildUncertaintyComponent](https://github.com/ventersdorp/JetUncertainties/blob/30dc850/Root/JetUncertaintiesTool.cxx#L1041). It recursively builds calorimeter and track-assisted subcomponents. Capture the selected types, group membership, failure behaviour and numerical uncertainties for representative configurations before extracting any construction branches. Review `initialize` (CC 103) next. The implementation changes with its header (79%) and AC05's `UncertaintyEnum.cxx` (59%). Keep the header stable and compile downstream clients against it. Its 10/10 score gives no independent reason to redesign it.
+2. **AC07, plotting inputs.** [setPileupShiftsForYear](https://github.com/ventersdorp/JetUncertainties/blob/30dc850/util/MakeUncertaintyPlots.cxx#L657) chooses numerical shifts by release. Record the interaction and vertex values and output graph points for each supported release family before separating those choices from formatting. Check AC04's `CorrelationMatrix.cxx` (62% coupling) and the AC01 header (60%) when reviewing changes. The two high-risk implementations themselves show 46% coupling.
+3. **AC06, correction behaviour.** Exercise [applyCorrection](https://github.com/ventersdorp/JetUncertainties/blob/30dc850/Root/FFJetSmearingTool.cxx#L659) across mass definitions, jet topologies and systematic variations. Compare return codes and corrected kinematics. Review the configuration reader (CC 31) and `getJMSJMR` (CC 22) alongside it. Coupling is 54% with its header and 24% with the AC01 implementation.
+4. **AC09, verification utilities.** Preserve command-line behaviour and systematic selection before splitting the smearing example's `main`. For `testResolution`, document a reproducible invocation and compare data and simulation outputs for relative and absolute uncertainties. Its 93% lead share merits a second reviewer. Neither utility returned coupling partners. This leaves their historical links uncertain.
+5. **AC05, configuration classification.** Check `isGroup`, `isComponent` and `isCompGroup` together on valid and ambiguous configurations. The first two have CC 4 each. Prefer focused tests over structural changes. Review the enum implementation (63%) and AC02's `PerJetFlavourUncertaintyComponent.cxx` (52%) when changing classification.
+
+Only the AC01 and AC07 implementations carry offboarding flags. CodeScene estimates 32.6% and 25.9% remaining knowledge respectively if the two leading active contributors leave. Pair a second maintainer on each numerical regression fixture and have them reproduce the reference output independently. These estimates are model outputs. Coupling percentages describe historical co-change and do not establish runtime dependencies.
