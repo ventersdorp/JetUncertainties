@@ -17,3 +17,9 @@ On 31 December 2026, Code → Technical Debt → Refactoring Targets reported �
 The legend distinguishes recommended refactoring targets from local refactoring opportunities. CodeScene says that local opportunities require defined architectural components and a new analysis. The warning does not explain whether any system-wide targets qualify. No recommended target is clearly marked in the visible portion of the map.
 
 The map therefore provides no independent confirmation of the proposed first review candidate. The missing component definitions and the insufficient history reported under Technical Debt Friction are separate limitations. No configuration changes or analysis reruns were made.
+
+## Architectural component configuration
+
+On 31 December 2026, Configuration → Architectural Components confirmed that the project had no defined components. The diagrams on this page illustrate the feature and provide no JetUncertainties results.
+
+The project links to the Architectural Component Editor. Before adopting a directory mapping, check whether related files belong together. For example, `Root/JetUncertaintiesTool.cxx` and `JetUncertainties/JetUncertaintiesTool.h` occupy different directories but implement and declare the same class. Separating them would make changes to that class appear across two components. No mapping has been applied.
