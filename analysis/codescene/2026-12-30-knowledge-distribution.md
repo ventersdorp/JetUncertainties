@@ -32,8 +32,16 @@ CodeScene rates Knowledge Distribution as Healthy but flags Knowledge Islands fo
 
 ## Interpretation
 
-A knowledge island can have several contributors if one wrote most of the code. This explains how the knowledge island count can exceed the single-author count. The 43% figure measures a share of code. The 131 islands are a count of files. With the same 192-file scope as the coordination panel, they would represent 68.2% of files.
+A knowledge island can have several contributors if one wrote most of the code. This explains how the knowledge island count can exceed the single-author count. The 43% figure measures a share of code. The 131 islands are a count of files. The Knowledge Risks map shows 192 files, matching the coordination total. The dashboard’s 131 knowledge islands therefore represent 68.2% of the files shown.
 
 Authorship concentration warrants checking whether other maintainers can review and modify the affected files. Git attribution alone cannot establish who understands the code or whether losing two contributors would make it unmaintainable. The dashboard reports no knowledge islands in complex hotspots. It does not identify individual files in that category, so the status of `Root/JetUncertaintiesTool.cxx` requires a file-level check.
 
 The 28 possible ex-developers are candidates for verification. Inactivity alone does not establish departure. Until contributor status is verified, the displayed 100% familiarity and zero former-contributor figures cannot establish that all expertise remains available.
+
+## Knowledge Risks map, 31 December 2026
+
+The system view under Team Dynamics → Individuals → Knowledge Risks shows 192 files at a commit threshold of 0. The path search and owner filter are empty. Yellow indicates a knowledge island and white indicates multiple active developers.
+
+Yellow circles predominate in several groups of scripts, including `CommonScripts`, `Final2012` and `Moriond2016`. In `Root`, most of the larger circles are white, with yellow circles concentrated among smaller files. The `util` and `JetUncertainties` groups contain both colours. These are visual observations. The overview does not give exact counts by folder.
+
+The map is consistent with knowledge islands accounting for a greater share of files than of code. It does not establish which scripts are still maintained or identify the authorship category of `Root/JetUncertaintiesTool.cxx` by name. The next check is to select that file directly and compare its classification with its [Code Health and X-Ray results](2026-12-30-hotspots-xray.md).
