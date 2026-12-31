@@ -124,12 +124,14 @@ On 31 December 2026 the editor showed five immediate subdirectories under `JetUn
 
 | Directory | Evidence from the supplied views |
 |---|---|
-| `Final2012/` | Directory name only |
+| `Final2012/` | 10 files shown, including nine parsers and `ProviderHistoHelpers.py` |
 | `ICHEP2016/` | `ParsePileupInput.py` and `ParseInputs.py` |
-| `January2018_specialStatTerms/` | Directory name only |
+| `January2018_specialStatTerms/` | 21 entries, with 14 parsers and six other Python scripts visible. One name is hidden. |
 | `Moriond2016/` | `ParsebJESInput.py` |
 | `Prerec2012/` | `ParsePileupInput.py`, `ParseInputs.py` and `ParsebJESInput.py` |
 
-Repeated parser names support grouping these scripts by input preparation across years. The names do not establish code duplication or joint changes. Keep AC08 as one provisional component. Check the two remaining directories before applying a rule to the entire tree.
+Repeated parser names support grouping these scripts by input preparation across years. The names do not establish code duplication or joint changes. Keep AC08 as one provisional component. The two editor listings for `Final2012/` and `January2018_specialStatTerms/` share eight visible filenames. These are `ParseEtaIntercalInput.py`, `ParseFlavourInput.py`, `ParseHighPtInput.py`, `ParseInputs.py`, `ParseInsituInput.py`, `ParseNonClosureInput.py`, `ParsePileupInput.py` and `ParsePunchthroughInput.py`.
+
+The 2018 listing also includes `CreateNonClosureInput.py`, `CopyJERHists.py` and two high-pt calculation scripts. A parser-only rule would omit these potential input preparation steps. Preview `JetUncertainties/testingMacros/InputScripts/**` for AC08 and review its matches before saving. This proposal covers the five folders, including the unidentified entry. The evidence for three folders comes from selected coupling rows, so individual file roles remain provisional.
 
 The 11 transformation and combination scripts identified under `python_scripts/` remain candidates. Include a script in AC08 if it prepares inputs for the uncertainty calculations. A script that processes results after a calculation may serve a different purpose. The directory listing alone cannot resolve this distinction. No component patterns were saved.
