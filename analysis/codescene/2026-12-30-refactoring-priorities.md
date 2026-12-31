@@ -436,3 +436,26 @@ The operator manually confirmed that CodeScene still reported nine architectural
 On 31 December 2026 the Input Preparation editor showed the original `JetUncertainties/testingMacros/InputScripts/**` rule and all eleven individual Python paths listed for AC08 in the audit. This brings AC08 to 12 patterns and the recorded project total to 74 across nine components.
 
 The operator manually confirmed nine components after the update. The projected AC08 coverage of 93 local source files and 89 files in the earlier CodeScene inventory awaits verification by reanalysis. The three AC09 additions remain proposed.
+
+### AC09 extension and final configuration audit (Sessions 7.28 and 7.29)
+
+On 31 December 2026 the AC09 editor showed the five existing paths and the three audited additions (`StressTest.C`, `CompareRootFiles.py` and `TestJESUnc.C`). The operator confirmed nine components after saving. This completes the recorded configuration of 77 distinct patterns. The earlier proposals above describe intermediate states.
+
+The audit compared the editor patterns with the Git tree at `bf6ab05c997284cf82d651a204b71d3e69ca5487` and the earlier CodeScene file inventory. Matching used case-sensitive repository-relative paths after removing the repository prefix. The AC02 prefix `?*` requires at least one character within a filename. The AC08 suffix `/**` includes all descendants.
+
+| Component | Patterns | Git source matches | Earlier inventory matches |
+|---|---:|---:|---:|
+| AC01 | 2 | 2 | 2 |
+| AC02 | 2 | 34 | 34 |
+| AC03 | 6 | 6 | 5 |
+| AC04 | 6 | 6 | 6 |
+| AC05 | 9 | 9 | 7 |
+| AC06 | 4 | 4 | 4 |
+| AC07 | 28 | 28 | 24 |
+| AC08 | 12 | 93 | 89 |
+| AC09 | 8 | 8 | 8 |
+| Total | 77 | 190 of 192 | 179 of 179 |
+
+Every pattern matched at least one Git source file. No file matched multiple patterns in either inventory. The two deliberate exceptions are `JetUncertainties/JetUncertaintiesDict.h` and `src/components/JetUncertainties_entries.cxx`. The 13 Git source files absent from the earlier inventory comprise these two exceptions, seven individually mapped files and four AC08 input scripts.
+
+CodeScene project 88825 still reports `no_components` for the analysis dated 30 December 2026 at 00:49:07 UTC. That analysis predates the editor changes. The audit supports reanalysis. Verify the nine component names, actual file counts and unmapped files against the new snapshot before interpreting component metrics.
