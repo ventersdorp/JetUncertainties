@@ -158,4 +158,4 @@ On 31 December 2026 the editor displayed two components with three patterns.
 | AC01 - Uncertainty Orchestration | `JetUncertainties/JetUncertainties/JetUncertaintiesTool.h` |
 | AC08 - Input Preparation | `JetUncertainties/testingMacros/InputScripts/**` |
 
-The two AC01 patterns group the implementation and header across directories. Neither overlaps the AC08 tree. The editor shows an Update button below the list. Persistence after submission and results from a new analysis remain unverified.
+The two AC01 patterns group the implementation and header across directories. Neither overlaps the AC08 tree. After submission, the JetUncertainties configuration page displayed “Project updated successfully!” and reported two architectural components at 14:06 on 31 December 2026. This confirms the save. The preceding editor view supplies the names and patterns above. The confirmation page provides no new component metrics or refactoring recommendations.
