@@ -230,3 +230,32 @@ A read-only GitHub check on `main` confirmed that both proposed pairs exist. Thi
 | `Root/ResolutionHelper.cxx` | `d12356f2a446fa223bab6024bfaf5a695cc1bb82` |
 | `JetUncertainties/FFJetSmearingTool.h` | `32f0e8555ffaee3087af1cd4d9972f35eef719d2` |
 | `Root/FFJetSmearingTool.cxx` | `301329454111a2c2222b41778c90a5b933fe15ed` |
+
+### AC06 configuration and save
+
+At 21:23 on 31 December 2026, the editor listed four paths under `AC06 - Smearing and Resolution`.
+
+| Implementation | Header |
+|---|---|
+| `JetUncertainties/Root/FFJetSmearingTool.cxx` | `JetUncertainties/JetUncertainties/FFJetSmearingTool.h` |
+| `JetUncertainties/Root/ResolutionHelper.cxx` | `JetUncertainties/JetUncertainties/ResolutionHelper.h` |
+
+At 21:24 CodeScene confirmed a successful update and reported seven architectural components. This confirms the save. The configuration page does not report file matches or new analysis results.
+
+### AC07 candidate review
+
+A read-only review of nine files on GitHub at [revision b167bd8](https://github.com/ventersdorp/JetUncertainties/tree/b167bd818e2d496cc71a5b658e38aa8a7a42cadb) supports the following initial grouping. Paths below are repository-relative. Prefix each with `JetUncertainties/` in CodeScene.
+
+| File | Evidence for inclusion |
+|---|---|
+| `util/MakeUncertaintyPlots.cxx` | Draws uncertainty graphs and includes OptionHelper.h. |
+| `util/JMR_MakeUncertaintyPlots.cxx` | Draws resolution uncertainty histograms on a ROOT canvas. |
+| `util/MakeCorrelationMatrixPlots.cxx` | Draws correlation histograms. |
+| `testingMacros/code/MakeUncertaintyPlots.C` | Draws uncertainty bands and applies ATLAS styling. |
+| `testingMacros/atlasstyle/AtlasStyle.C` | Defines SetAtlasStyle. |
+| `testingMacros/python_scripts/AtlasStyleMacro.py` | Defines SetAtlasStyle and ATLASLabel. |
+| `testingMacros/python_scripts/PlotHelpers.py` | Sets palettes and draws text. |
+| `testingMacros/python_scripts/CorrelationMatrixHelpers.py` | Draws 4D histograms and prints the canvas. |
+| `testingMacros/python_scripts/Make4DCorrelationMatrix.py` | Creates and prints the correlation matrix canvas. |
+
+The two Python correlation scripts directly support plotting. Their inclusion therefore has evidence beyond co-change. This initial list does not establish coverage of all macros. Keep `util/OptionHelper.h` separate pending a check of its other consumers.
