@@ -146,4 +146,16 @@ This confirms the directory mapping. The pattern does not include sibling direct
 
 On 31 December 2026 at 14:04 the editor showed `JetUncertainties/JetUncertainties/JetUncertaintiesTool.h` assigned to `AC01 - Uncertainty Orchestration`. All five input directories still matched AC08.
 
-The earlier creation screen showed `JetUncertainties/Root/JetUncertaintiesTool.cxx` in the custom pattern field. The subsequent screenshot shows only the header in that field. Verification of the saved implementation pattern remains open.
+The earlier creation screen showed `JetUncertainties/Root/JetUncertaintiesTool.cxx` in the custom pattern field. The subsequent screenshot shows only the header in that field. The subsequent component list confirms both AC01 paths together.
+
+### Component list verification
+
+On 31 December 2026 the editor displayed two components with three patterns.
+
+| Component | Pattern |
+|---|---|
+| AC01 - Uncertainty Orchestration | `JetUncertainties/Root/JetUncertaintiesTool.cxx` |
+| AC01 - Uncertainty Orchestration | `JetUncertainties/JetUncertainties/JetUncertaintiesTool.h` |
+| AC08 - Input Preparation | `JetUncertainties/testingMacros/InputScripts/**` |
+
+The two AC01 patterns group the implementation and header across directories. Neither overlaps the AC08 tree. The editor shows an Update button below the list. Persistence after submission and results from a new analysis remain unverified.
