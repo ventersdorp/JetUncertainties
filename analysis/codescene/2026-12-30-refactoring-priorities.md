@@ -430,3 +430,9 @@ On 31 December 2026 at 21:48 the editor showed the original eight AC05 paths and
 On 31 December 2026 the editor screenshots showed the nine original Scientific Visualisation patterns and all 19 proposed additions. These comprise seven files in `CommonScripts/`, three in `atlasstyle/` and nine in `code/`, all under `testingMacros/`. This brings AC07 to 28 patterns and the recorded project total to 63.
 
 The operator manually confirmed that CodeScene still reported nine architectural components after the update. The screenshots establish the entries before saving. The component count alone cannot confirm persistence of each path or its inclusion in an analysis. Eleven AC08 additions and three AC09 additions remain proposed.
+
+### AC08 extension
+
+On 31 December 2026 the Input Preparation editor showed the original `JetUncertainties/testingMacros/InputScripts/**` rule and all eleven individual Python paths listed for AC08 in the audit. This brings AC08 to 12 patterns and the recorded project total to 74 across nine components.
+
+The operator manually confirmed nine components after the update. The projected AC08 coverage of 93 local source files and 89 files in the earlier CodeScene inventory awaits verification by reanalysis. The three AC09 additions remain proposed.
