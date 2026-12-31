@@ -83,13 +83,14 @@ All nine degrees exceed 50%, already more than the eight pairs in By Commits at 
 
 ## Across Commits at 50%, 31 December 2026
 
-With Month selected, no overlay and the same six exclusions, the first nine rows match the 34% excerpt above. Two more rows are fully visible.
+With Month selected, no overlay and the same six exclusions, the first nine rows match the 34% excerpt above. Three further rows are fully visible across the overlapping captures.
 
 | File A | File B | Degree | Average revisions |
 |---|---|---:|---:|
 | JetUncertainties/UncertaintyHistogram.h | JetUncertainties/UncertaintySet.h | 76% | 7 |
 | Root/Helpers.cxx | util/MakeCorrelationMatrixPlots.cxx | 75% | 8 |
+| Root/CorrelationMatrix.cxx | util/MakeCorrelationMatrixPlots.cxx | 75% | 8 |
 
-Of the first 11 pairs, nine are absent from the complete By Commits list at 50%. Two appear in both views. UncertaintyComponent.cxx and ValidityHistogram.cxx score 76% By Commits and 77% Across Commits. Helpers.cxx and MakeCorrelationMatrixPlots.cxx score 76% and 75% respectively. Grouping changes across commits can yield a lower percentage for a given pair.
+Of the first 12 pairs, nine are absent from the complete By Commits list at 50%. Three appear in both views. UncertaintyComponent.cxx and ValidityHistogram.cxx score 76% By Commits and 77% Across Commits. Helpers.cxx and MakeCorrelationMatrixPlots.cxx score 76% and 75% respectively. CorrelationMatrix.cxx and MakeCorrelationMatrixPlots.cxx score 71% By Commits (seven average revisions) and 75% Across Commits (eight average revisions). The direction of the difference varies by pair.
 
 This excerpt ends at 75%. The total number of pairs, full overlap and net difference remain unverified.
