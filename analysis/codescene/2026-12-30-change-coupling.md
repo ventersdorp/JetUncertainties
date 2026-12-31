@@ -83,14 +83,95 @@ All nine degrees exceed 50%, already more than the eight pairs in By Commits at 
 
 ## Across Commits at 50%, 31 December 2026
 
-With Month selected, no overlay and the same six exclusions, the first nine rows match the 34% excerpt above. Three further rows are fully visible across the overlapping captures.
+With Month selected, no overlay and the same six exclusions, the screenshots show at least 74 distinct pairs involving 31 observed files. The first 12 rows and 68 further row appearances include six repeats with matching values. Each unordered pair of repository-relative paths counts once.
 
-| File A | File B | Degree | Average revisions |
-|---|---|---:|---:|
-| JetUncertainties/UncertaintyHistogram.h | JetUncertainties/UncertaintySet.h | 76% | 7 |
-| Root/Helpers.cxx | util/MakeCorrelationMatrixPlots.cxx | 75% | 8 |
-| Root/CorrelationMatrix.cxx | util/MakeCorrelationMatrixPlots.cxx | 75% | 8 |
+All eight By Commits pairs at 50% appear Across Commits. At least 66 pairs appear only Across Commits at this threshold. No pair appears only By Commits. The net difference is at least 66 pairs. The comparison changes the grouping of edits, so the difference cannot be interpreted as growth over time.
 
-Of the first 12 pairs, nine are absent from the complete By Commits list at 50%. Three appear in both views. UncertaintyComponent.cxx and ValidityHistogram.cxx score 76% By Commits and 77% Across Commits. Helpers.cxx and MakeCorrelationMatrixPlots.cxx score 76% and 75% respectively. CorrelationMatrix.cxx and MakeCorrelationMatrixPlots.cxx score 71% By Commits (seven average revisions) and 75% Across Commits (eight average revisions). The direction of the difference varies by pair.
+The captures reach 50%. One boundary within the 66% rows lacks an overlapping pair. The first capture ends with CorrelationMatrix.cxx and ValidityHistogram.cxx and the next starts with FlavourUncertaintyComponent.h and PileupUncertaintyComponent.h. The total remains a lower bound.
 
-This excerpt ends at 75%. The total number of pairs, full overlap and net difference remain unverified.
+### Interpretation
+
+Root/UncertaintyComponent.cxx and Root/UncertaintyEnum.cxx each have 13 observed partners. Root/JetUncertaintiesTool.cxx has two. Its pairing with Root/UncertaintyEnum.cxx measures 50% By Commits and 59% Across Commits. Its pairing with Root/UncertaintyComponent.cxx measures 38% and 50% respectively. The latter crosses the display threshold even though the association was already visible at 29%.
+
+The percentage can also fall. Root/CorrelationMatrix.cxx and Root/UncertaintyComponent.cxx measure 76% By Commits and 70% Across Commits. Historical co-change alone establishes neither a direct source dependency nor a reason to refactor.
+
+### Observed pairs
+
+The last column gives the By Commits degree for pairs meeting the same 50% threshold. A blank means the pair did not appear in that filtered view. Average revisions refer to Across Commits.
+
+| File A | File B | Across Commits | Average revisions | By Commits ≥50% |
+|---|---|---:|---:|---:|
+| testingMacros/python_scripts/CorrelationMatrixHelpers.py | testingMacros/python_scripts/Make4DCorrelationMatrix.py | 100% | 5 |  |
+| Root/ClosebyUncertaintyComponent.cxx | Root/PunchthroughUncertaintyComponent.cxx | 100% | 5 |  |
+| JetUncertainties/UncertaintyComponent.h | JetUncertainties/UncertaintyHistogram.h | 85% | 7 |  |
+| JetUncertainties/PileupUncertaintyComponent.h | JetUncertainties/UncertaintyHistogram.h | 83% | 6 |  |
+| JetUncertainties/PileupUncertaintyComponent.h | JetUncertainties/UncertaintyComponent.h | 83% | 6 |  |
+| JetUncertainties/CombinedMassUncertaintyComponent.h | JetUncertainties/UncertaintyGroup.h | 83% | 6 |  |
+| Root/UncertaintyComponent.cxx | Root/ValidityHistogram.cxx | 77% | 9 | 76% |
+| JetUncertainties/UncertaintyComponent.h | JetUncertainties/UncertaintySet.h | 76% | 7 |  |
+| JetUncertainties/UncertaintyGroup.h | util/OptionHelper.h | 76% | 7 |  |
+| JetUncertainties/UncertaintyHistogram.h | JetUncertainties/UncertaintySet.h | 76% | 7 |  |
+| Root/Helpers.cxx | util/MakeCorrelationMatrixPlots.cxx | 75% | 8 | 76% |
+| Root/CorrelationMatrix.cxx | util/MakeCorrelationMatrixPlots.cxx | 75% | 8 | 71% |
+| testingMacros/python_scripts/CorrelationMatrixHelpers.py | util/MakeCorrelationMatrixPlots.cxx | 71% | 7 |  |
+| Root/PileupUncertaintyComponent.cxx | Root/UncertaintySet.cxx | 71% | 7 |  |
+| testingMacros/python_scripts/Make4DCorrelationMatrix.py | util/MakeCorrelationMatrixPlots.cxx | 71% | 7 |  |
+| JetUncertainties/FlavourUncertaintyComponent.h | JetUncertainties/UncertaintyHistogram.h | 70% | 9 |  |
+| Root/PileupUncertaintyComponent.cxx | Root/UncertaintyComponent.cxx | 70% | 9 |  |
+| Root/Helpers.cxx | Root/UncertaintyComponent.cxx | 70% | 9 |  |
+| Root/CorrelationMatrix.cxx | Root/UncertaintyComponent.cxx | 70% | 9 | 76% |
+| Root/UncertaintyComponent.cxx | testingMacros/python_scripts/Make4DCorrelationMatrix.py | 66% | 8 |  |
+| Root/UncertaintyComponent.cxx | testingMacros/python_scripts/CorrelationMatrixHelpers.py | 66% | 8 |  |
+| Root/CorrelationMatrix.cxx | Root/ValidityHistogram.cxx | 66% | 8 |  |
+| JetUncertainties/FlavourUncertaintyComponent.h | JetUncertainties/PileupUncertaintyComponent.h | 66% | 8 |  |
+| Root/Helpers.cxx | Root/UncertaintyEnum.cxx | 66% | 9 |  |
+| Root/UncertaintyComponent.cxx | Root/UncertaintyEnum.cxx | 66% | 11 |  |
+| Root/UncertaintyComponent.cxx | util/MakeCorrelationMatrixPlots.cxx | 63% | 10 |  |
+| Root/UncertaintyEnum.cxx | Root/ValidityHistogram.cxx | 63% | 10 |  |
+| Root/CombinedMassUncertaintyComponent.cxx | Root/CorrelationMatrix.cxx | 63% | 10 | 62% |
+| Root/ConfigHelper.cxx | Root/UncertaintyEnum.cxx | 63% | 11 | 58% |
+| Root/UncertaintyEnum.cxx | testingMacros/python_scripts/Make4DCorrelationMatrix.py | 62% | 8 |  |
+| Root/UncertaintyHistogram.cxx | Root/UncertaintySet.cxx | 62% | 8 |  |
+| Root/UncertaintyEnum.cxx | testingMacros/python_scripts/CorrelationMatrixHelpers.py | 62% | 8 |  |
+| Root/PileupUncertaintyComponent.cxx | Root/UncertaintyHistogram.cxx | 62% | 8 |  |
+| Root/FlavourUncertaintyComponent.cxx | util/MakeCorrelationMatrixPlots.cxx | 60% | 10 |  |
+| Root/UncertaintyEnum.cxx | util/MakeCorrelationMatrixPlots.cxx | 60% | 10 |  |
+| Root/CorrelationMatrix.cxx | util/MakeUncertaintyPlots.cxx | 60% | 10 | 62% |
+| Root/CombinedMassUncertaintyComponent.cxx | Root/ValidityHistogram.cxx | 60% | 10 |  |
+| Root/UncertaintyComponent.cxx | util/MakeUncertaintyPlots.cxx | 60% | 12 |  |
+| JetUncertainties/FlavourUncertaintyComponent.h | JetUncertainties/JetUncertaintiesTool.h | 59% | 14 |  |
+| Root/JetUncertaintiesTool.cxx | Root/UncertaintyEnum.cxx | 59% | 19 | 50% |
+| JetUncertainties/ConfigHelper.h | JetUncertainties/UncertaintyHistogram.h | 58% | 9 |  |
+| JetUncertainties/FlavourUncertaintyComponent.h | JetUncertainties/UncertaintyComponent.h | 58% | 9 |  |
+| Root/UncertaintyComponent.cxx | Root/UncertaintySet.cxx | 58% | 9 |  |
+| JetUncertainties/UncertaintyEnum.h | testingMacros/python_scripts/Make4DCorrelationMatrix.py | 58% | 9 |  |
+| JetUncertainties/UncertaintyEnum.h | testingMacros/python_scripts/CorrelationMatrixHelpers.py | 58% | 9 |  |
+| Root/ValidityHistogram.cxx | util/MakeCorrelationMatrixPlots.cxx | 58% | 9 |  |
+| Root/UncertaintyEnum.cxx | util/MakeUncertaintyPlots.cxx | 58% | 12 |  |
+| Root/CombinedMassUncertaintyComponent.cxx | util/MakeCorrelationMatrixPlots.cxx | 57% | 11 |  |
+| Root/ValidityHistogram.cxx | util/MakeUncertaintyPlots.cxx | 57% | 11 |  |
+| Root/ClosebyUncertaintyComponent.cxx | util/MakeUncertaintyPlots.cxx | 55% | 9 |  |
+| Root/CorrelationMatrix.cxx | Root/UncertaintyEnum.cxx | 55% | 9 |  |
+| Root/PunchthroughUncertaintyComponent.cxx | util/MakeUncertaintyPlots.cxx | 55% | 9 |  |
+| Root/UncertaintyHistogram.cxx | util/MakeCorrelationMatrixPlots.cxx | 55% | 9 |  |
+| testingMacros/python_scripts/Make4DCorrelationMatrix.py | util/MakeUncertaintyPlots.cxx | 55% | 9 |  |
+| Root/FlavourUncertaintyComponent.cxx | Root/PileupUncertaintyComponent.cxx | 55% | 9 |  |
+| testingMacros/python_scripts/CorrelationMatrixHelpers.py | util/MakeUncertaintyPlots.cxx | 55% | 9 |  |
+| Root/PileupUncertaintyComponent.cxx | Root/UncertaintyEnum.cxx | 55% | 9 |  |
+| Root/UncertaintyEnum.cxx | Root/UncertaintySet.cxx | 55% | 9 |  |
+| Root/FlavourUncertaintyComponent.cxx | Root/Helpers.cxx | 55% | 9 |  |
+| Root/FlavourUncertaintyComponent.cxx | Root/UncertaintySet.cxx | 55% | 9 |  |
+| JetUncertainties/JetUncertaintiesTool.h | JetUncertainties/UncertaintyEnum.h | 55% | 15 |  |
+| util/MakeCorrelationMatrixPlots.cxx | util/MakeUncertaintyPlots.cxx | 54% | 11 |  |
+| Root/CombinedMassUncertaintyComponent.cxx | Root/UncertaintyComponent.cxx | 54% | 11 |  |
+| JetUncertainties/ConfigHelper.h | JetUncertainties/UncertaintyEnum.h | 54% | 11 |  |
+| JetUncertainties/UncertaintyEnum.h | JetUncertainties/UncertaintyHistogram.h | 52% | 10 |  |
+| JetUncertainties/UncertaintyEnum.h | util/OptionHelper.h | 52% | 10 |  |
+| JetUncertainties/Helpers.h | JetUncertainties/UncertaintyEnum.h | 52% | 10 |  |
+| Root/ConfigHelper.cxx | Root/PerJetFlavourUncertaintyComponent.cxx | 52% | 10 |  |
+| Root/UncertaintyComponent.cxx | Root/UncertaintyHistogram.cxx | 52% | 10 |  |
+| Root/UncertaintyEnum.cxx | Root/UncertaintyHistogram.cxx | 50% | 10 |  |
+| Root/FlavourUncertaintyComponent.cxx | Root/UncertaintyHistogram.cxx | 50% | 10 |  |
+| Root/Helpers.cxx | util/MakeUncertaintyPlots.cxx | 50% | 10 |  |
+| Root/PileupUncertaintyComponent.cxx | util/MakeUncertaintyPlots.cxx | 50% | 10 |  |
+| Root/JetUncertaintiesTool.cxx | Root/UncertaintyComponent.cxx | 50% | 18 |  |
