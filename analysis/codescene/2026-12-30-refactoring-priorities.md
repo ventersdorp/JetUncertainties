@@ -206,3 +206,27 @@ At 21:15 on 31 December 2026, the editor listed six paths under `AC04 - Correlat
 | `JetUncertainties/Root/ValidityHistogram.cxx` | `JetUncertainties/JetUncertainties/ValidityHistogram.h` |
 
 At 21:16 CodeScene displayed “Project updated successfully!” and reported five architectural components, up from four. The explicit paths keep the correlation calculation separate from the plotting utility `util/MakeCorrelationMatrixPlots.cxx`. The confirmation page provides no component-level measurements.
+
+### AC05 configuration and save
+
+At 21:19 on 31 December 2026, the editor listed eight explicit paths under `AC05 - Configuration and Helpers`.
+
+| Implementation | Header |
+|---|---|
+| `JetUncertainties/Root/ConfigHelper.cxx` | `JetUncertainties/JetUncertainties/ConfigHelper.h` |
+| `JetUncertainties/Root/Helpers.cxx` | `JetUncertainties/JetUncertainties/Helpers.h` |
+| `JetUncertainties/Root/JetHelpers.cxx` | `JetUncertainties/JetUncertainties/JetHelpers.h` |
+| `JetUncertainties/Root/UncertaintyEnum.cxx` | `JetUncertainties/JetUncertainties/UncertaintyEnum.h` |
+
+The configuration page then reported six architectural components, up from five. This confirms the AC05 save. The screenshots do not show individual file matches or new analysis results.
+
+### AC06 path check
+
+A read-only GitHub check on `main` confirmed that both proposed pairs exist. This resolves the earlier uncertainty about the header in the repository. Whether CodeScene includes it in the analysed revision remains to be checked.
+
+| Repository path | Git blob SHA |
+|---|---|
+| `JetUncertainties/ResolutionHelper.h` | `f4c9190a1bdb07a591c9995fd37d08b74f0d39e3` |
+| `Root/ResolutionHelper.cxx` | `d12356f2a446fa223bab6024bfaf5a695cc1bb82` |
+| `JetUncertainties/FFJetSmearingTool.h` | `32f0e8555ffaee3087af1cd4d9972f35eef719d2` |
+| `Root/FFJetSmearingTool.cxx` | `301329454111a2c2222b41778c90a5b933fe15ed` |
