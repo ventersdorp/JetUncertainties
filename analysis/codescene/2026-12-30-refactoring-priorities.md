@@ -70,3 +70,35 @@ On 31 December 2026 the editor showed eight files in `JetUncertainties/util/`. T
 In By Commits, `Root/CorrelationMatrix.cxx` had 71% coupling with `MakeCorrelationMatrixPlots.cxx` and 62% with `MakeUncertaintyPlots.cxx` (7 and 8 average revisions respectively). Across Commits reported 54% coupling between these two plotting files (11 average revisions). These are historical associations. They do not establish a source dependency or show that all eight utilities change together.
 
 For the first component analysis, separate plotting from tests and examples so that changes to plotting alongside the core calculations can be distinguished from changes to tests. Leave the placement of `OptionHelper.h` open pending evidence of which programs use it. Compare these groups with `testingMacros/` before saving any mapping. No CodeScene settings were changed.
+
+### Testing macros and scientific scripts
+
+On 31 December 2026 the editor showed seven immediate subdirectories of `testingMacros/`. The earlier Sum of Couplings table identifies input parsers under `InputScripts/`, `atlasstyle/AtlasStyle.C`, `code/MakeUncertaintyPlots.C` and `run/makeStrongReductionTests.py`. The roles of `CommonScripts/` and `random_stuff/` remain open.
+
+The Across Commits view links two files in `python_scripts/` to each other and to a C++ plotting utility.
+
+| File | Paired file | Coupling | Average revisions |
+|---|---|---:|---:|
+| `CorrelationMatrixHelpers.py` | `Make4DCorrelationMatrix.py` | 100% | 5 |
+| `CorrelationMatrixHelpers.py` | `util/MakeCorrelationMatrixPlots.cxx` | 71% | 7 |
+| `Make4DCorrelationMatrix.py` | `util/MakeCorrelationMatrixPlots.cxx` | 71% | 7 |
+
+The limited revision history warrants caution. These observations support investigating a common workflow. They do not establish which program calls another or justify assigning every Python script to plotting.
+
+### Provisional functional decomposition
+
+Keep matching headers and implementations together. The examples below are candidates for review, not a complete set of file patterns.
+
+| Group | Representative files or scope |
+|---|---|
+| Uncertainty orchestration | JetUncertaintiesTool |
+| Uncertainty models | PileupUncertaintyComponent, FlavourUncertaintyComponent and other specialised models |
+| Uncertainty management | UncertaintyComponent, UncertaintyGroup, UncertaintySet |
+| Correlation and histograms | CorrelationMatrix, UncertaintyHistogram, ValidityHistogram |
+| Configuration and helpers | ConfigHelper, Helpers, JetHelpers, UncertaintyEnum |
+| Smearing and resolution | FFJetSmearingTool, ResolutionHelper |
+| Scientific visualisation | C++ plotting utilities, plotting macros and the two Python correlation scripts above |
+| Input preparation | Input parsers under `testingMacros/InputScripts/` |
+| Tests and examples | Test programs and example in `util/`, plus `testingMacros/run/makeStrongReductionTests.py` |
+
+For a functional view, grouping the Python and C++ plotting files together makes their co-change internal to visualisation. Retain the file-level results above to study cross-language maintenance. Check the remaining Python filenames before extending this grouping. Framework registration, dictionary and option headers, and files with unclear roles remain unassigned in this proposal. No CodeScene configuration was changed.
