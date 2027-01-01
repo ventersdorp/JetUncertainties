@@ -1,0 +1,11 @@
+# Methodology
+
+Reconstruct bottom-up: source/build inventory, code, components, containers, system context, landscape, dynamic and deployment views, validation. Obtain explicit approval at each abstraction level. Use Structurizr DSL for C4 and PlantUML for detailed code views. Shared libraries and framework registrations are not automatically C4 containers or components.
+
+Primary tools: Git, Clang/LLVM, LibTooling, clang-uml, CMake, Python, Structurizr, PlantUML; Graphviz and Doxygen as support; Docker conditional on release identification. Supplement with Understand, Sonargraph, DV8, SonarQube and CodeScene subject to availability and licensing. Pin tool versions and environment identifiers. Resolve discrepancies against source.
+
+Record each relationship with stable ID, source/target, kind, baseline SHA, file and line range, extraction method, evidence category and verification status. Distinguish E1 declaration, E2 implementation, E3 compiler-resolved, E4 configured build, E5 binary inspection, E6 runtime observation; these are categories, not an ordinal scale. Distinguish inheritance, interface realisation, composition, aggregation, association, method type dependency, invocation, include, template, registration, native link and resource dependency. Raw pointers do not establish ownership; inspect lifecycle and copying. Includes do not establish semantic dependencies. Distinguish declared, inferred, unresolved and observed relationships.
+
+Required code views: complete class, component-specific class, inheritance, interface dependency, ownership, class dependency, header dependency, method call, native library dependency and dependency structure matrix. Maintain separate quality findings with evidence, impact, uncertainty and classification; implementation defects are not automatically architectural debt.
+
+Publish source models, selected SVGs, inventories, scripts, governance, validation and sanitised permitted exports. Exclude credentials, binaries, build outputs, raw AST/runtime traces and proprietary databases by default. Sanitise or regenerate compilation databases. Review licence and confidentiality before publishing. Explicit approval before publication checkpoints and merge; no direct main changes.

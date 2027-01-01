@@ -1,0 +1,38 @@
+@startuml
+ title Preliminary tool construction dependencies
+ class JetUncertaintiesTool
+class "jet::ClosebyUncertaintyComponent" as C0
+JetUncertaintiesTool ..> C0 : constructs
+class "jet::CombinedMassUncertaintyComponent" as C1
+JetUncertaintiesTool ..> C1 : constructs
+class "jet::ConstantUncertaintyComponent" as C2
+JetUncertaintiesTool ..> C2 : constructs
+class "jet::ELogMassEtaUncertaintyComponent" as C3
+JetUncertaintiesTool ..> C3 : constructs
+class "jet::ELogMassUncertaintyComponent" as C4
+JetUncertaintiesTool ..> C4 : constructs
+class "jet::FlavourUncertaintyComponent" as C5
+JetUncertaintiesTool ..> C5 : constructs
+class "jet::LargeRTopologyUncertaintyComponent" as C6
+JetUncertaintiesTool ..> C6 : constructs
+class "jet::PerJetFlavourUncertaintyComponent" as C7
+JetUncertaintiesTool ..> C7 : constructs
+class "jet::PileupUncertaintyComponent" as C8
+JetUncertaintiesTool ..> C8 : constructs
+class "jet::PtAbsMassEtaUncertaintyComponent" as C9
+JetUncertaintiesTool ..> C9 : constructs
+class "jet::PtAbsMassUncertaintyComponent" as C10
+JetUncertaintiesTool ..> C10 : constructs
+class "jet::PtEtaUncertaintyComponent" as C11
+JetUncertaintiesTool ..> C11 : constructs
+class "jet::PtLogPtMassForTagSFUncertaintyComponent" as C12
+JetUncertaintiesTool ..> C12 : constructs
+class "jet::PtMassEtaUncertaintyComponent" as C13
+JetUncertaintiesTool ..> C13 : constructs
+class "jet::PtMassUncertaintyComponent" as C14
+JetUncertaintiesTool ..> C14 : constructs
+class "jet::PtUncertaintyComponent" as C15
+JetUncertaintiesTool ..> C15 : constructs
+class "jet::PunchthroughUncertaintyComponent" as C16
+JetUncertaintiesTool ..> C16 : constructs
+@enduml

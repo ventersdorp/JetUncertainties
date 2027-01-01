@@ -1,0 +1,42 @@
+name: Architecture evidence validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [architecture/c4-reconstruction]
+    paths:
+      - 'architecture/scripts/**'
+      - '.github/workflows/architecture-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -eu
+          python -m py_compile architecture/scripts/*.py
+          for output in evidence-a evidence-b; do
+            python architecture/scripts/extract-supporting.py --out "$output"
+            python architecture/scripts/resolve-supporting.py "$output"
+            python architecture/scripts/validate-supporting.py "$output"
+            python architecture/scripts/normalise-evidence.py "$output"
+            python architecture/scripts/sample-evidence.py "$output"
+            python architecture/scripts/validate-normalised.py "$output"
+          done
+          diff -r evidence-a evidence-b
+          git diff --exit-code
+          git diff --cached --exit-code
+          git diff --exit-code bf6ab05c997284cf82d651a204b71d3e69ca5487 HEAD -- . ':!architecture' ':!.github/workflows/architecture-evidence.yml'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: supporting-evidence
+          path: evidence-a/
+          retention-days: 14

@@ -1,0 +1,8 @@
+repository: ventersdorp/JetUncertainties
+source_commit: bf6ab05c997284cf82d651a204b71d3e69ca5487
+source_tree: 2894c864a4fcf53299a932911b73119dea8d4f7e
+reconstruction_branch: architecture/c4-reconstruction
+upstream_package: Reconstruction/Jet/JetUncertainties
+upstream_revision: null
+upstream_release: null
+mode: as-is
