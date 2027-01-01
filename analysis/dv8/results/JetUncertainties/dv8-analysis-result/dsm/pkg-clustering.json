@@ -1,0 +1,296 @@
+{
+  "@schemaVersion" : "1.0",
+  "name" : "pkg-clustering",
+  "structure" : [ {
+    "@type" : "group",
+    "name" : "JetUncertainties",
+    "nested" : [ {
+      "@type" : "item",
+      "name" : "JetUncertainties/JetHelpers.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/Helpers.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/FFJetSmearingTool.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/UncertaintyEnum.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/UncertaintySet.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/JetUncertaintiesTool.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/UncertaintyHistogram.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/ResolutionHelper.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/ConfigHelper.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/UncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/PunchthroughUncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/PtAbsMassEtaUncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/UncertaintyGroup.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/ELogMassEtaUncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/PtLogPtMassForTagSFUncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/PtEtaUncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/ELogMassUncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/CombinedMassUncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/PtUncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/FlavourUncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/LargeRTopologyUncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/PerJetFlavourUncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/ClosebyUncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/ConstantUncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/PileupUncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/CorrelationMatrix.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/PtAbsMassUncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/PtMassEtaUncertaintyComponent.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/ValidityHistogram.h"
+    }, {
+      "@type" : "item",
+      "name" : "JetUncertainties/PtMassUncertaintyComponent.h"
+    } ]
+  }, {
+    "@type" : "group",
+    "name" : "Root",
+    "nested" : [ {
+      "@type" : "item",
+      "name" : "Root/ClosebyUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/UncertaintyEnum.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/PunchthroughUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/ConstantUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/UncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/PerJetFlavourUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/JetHelpers.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/UncertaintyHistogram.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/ELogMassUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/FFJetSmearingTool.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/ELogMassEtaUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/PtAbsMassUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/PtLogPtMassForTagSFUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/ValidityHistogram.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/PtAbsMassEtaUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/PtMassEtaUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/Helpers.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/ConfigHelper.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/FlavourUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/PtMassUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/PtEtaUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/CombinedMassUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/LargeRTopologyUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/PileupUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/PtUncertaintyComponent.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/UncertaintyGroup.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/UncertaintySet.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/JetUncertaintiesTool.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/CorrelationMatrix.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "Root/ResolutionHelper.cxx"
+    } ]
+  }, {
+    "@type" : "group",
+    "name" : "src",
+    "nested" : [ {
+      "@type" : "group",
+      "name" : "src/components",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "src/components/JetUncertainties_entries.cxx"
+      } ]
+    } ]
+  }, {
+    "@type" : "group",
+    "name" : "testingMacros",
+    "nested" : [ {
+      "@type" : "group",
+      "name" : "testingMacros/random_stuff",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "testingMacros/random_stuff/TestJESUnc.C"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "testingMacros/atlasstyle",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "testingMacros/atlasstyle/AtlasLabels.h"
+      }, {
+        "@type" : "item",
+        "name" : "testingMacros/atlasstyle/AtlasStyle.h"
+      }, {
+        "@type" : "item",
+        "name" : "testingMacros/atlasstyle/AtlasStyle.C"
+      }, {
+        "@type" : "item",
+        "name" : "testingMacros/atlasstyle/AtlasLabels.C"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "testingMacros/code",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "testingMacros/code/MakeMultijetPlots_Njets.C"
+      }, {
+        "@type" : "item",
+        "name" : "testingMacros/code/CompareCorrelations.C"
+      }, {
+        "@type" : "item",
+        "name" : "testingMacros/code/MakeMultijetPlots.C"
+      }, {
+        "@type" : "item",
+        "name" : "testingMacros/code/ProduceJESUncPlotsByCategory.C"
+      }, {
+        "@type" : "item",
+        "name" : "testingMacros/code/MakeUncertaintyPlots.C"
+      }, {
+        "@type" : "item",
+        "name" : "testingMacros/code/test-UJU.cpp"
+      }, {
+        "@type" : "item",
+        "name" : "testingMacros/code/ProduceReductionPlots.C"
+      }, {
+        "@type" : "item",
+        "name" : "testingMacros/code/PropagateJES.C"
+      }, {
+        "@type" : "item",
+        "name" : "testingMacros/code/ProduceJESUncPlots.C"
+      }, {
+        "@type" : "item",
+        "name" : "testingMacros/code/MakeUJUncertaintyPlots.C"
+      }, {
+        "@type" : "item",
+        "name" : "testingMacros/code/StressTest.C"
+      } ]
+    } ]
+  }, {
+    "@type" : "group",
+    "name" : "util",
+    "nested" : [ {
+      "@type" : "item",
+      "name" : "util/MakeCorrelationMatrixPlots.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "util/FFJetSmearingTool_MyExample.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "util/JMR_MakeUncertaintyPlots.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "util/OptionHelper.h"
+    }, {
+      "@type" : "item",
+      "name" : "util/MakeUncertaintyPlots.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "util/testResolution.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "util/testBJetRegression.cxx"
+    }, {
+      "@type" : "item",
+      "name" : "util/testTool.cxx"
+    } ]
+  } ]
+}

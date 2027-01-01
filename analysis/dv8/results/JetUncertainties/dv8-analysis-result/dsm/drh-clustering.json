@@ -1,0 +1,608 @@
+{
+  "@schemaVersion" : "1.0",
+  "name" : "drh-clustering",
+  "structure" : [ {
+    "@type" : "group",
+    "name" : "L0",
+    "nested" : [ {
+      "@type" : "group",
+      "name" : "L0/M0",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/Helpers.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L0/M1",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/UncertaintyEnum.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L0/M2",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/JetHelpers.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L0/M3",
+      "nested" : [ {
+        "@type" : "group",
+        "name" : "L0/M3/L0",
+        "nested" : [ {
+          "@type" : "group",
+          "name" : "L0/M3/L0/M0",
+          "nested" : [ {
+            "@type" : "item",
+            "name" : "testingMacros/atlasstyle/AtlasStyle.h"
+          }, {
+            "@type" : "item",
+            "name" : "testingMacros/atlasstyle/AtlasStyle.C"
+          } ]
+        }, {
+          "@type" : "group",
+          "name" : "L0/M3/L0/M1",
+          "nested" : [ {
+            "@type" : "item",
+            "name" : "testingMacros/atlasstyle/AtlasLabels.h"
+          }, {
+            "@type" : "item",
+            "name" : "testingMacros/atlasstyle/AtlasLabels.C"
+          } ]
+        } ]
+      } ]
+    } ]
+  }, {
+    "@type" : "group",
+    "name" : "L1",
+    "nested" : [ {
+      "@type" : "group",
+      "name" : "L1/M0",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/JetUncertaintiesTool.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L1/M1",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/UncertaintyEnum.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L1/M2",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/UncertaintyHistogram.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L1/M3",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/JetHelpers.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L1/M4",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/FFJetSmearingTool.h"
+      } ]
+    } ]
+  }, {
+    "@type" : "group",
+    "name" : "L2",
+    "nested" : [ {
+      "@type" : "group",
+      "name" : "L2/M0",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "util/OptionHelper.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L2/M1",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/ConfigHelper.h"
+      }, {
+        "@type" : "item",
+        "name" : "JetUncertainties/UncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L2/M2",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/ResolutionHelper.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L2/M3",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/ValidityHistogram.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L2/M4",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/UncertaintyHistogram.cxx"
+      } ]
+    } ]
+  }, {
+    "@type" : "group",
+    "name" : "L3",
+    "nested" : [ {
+      "@type" : "group",
+      "name" : "L3/M0",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/ClosebyUncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M1",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/ConstantUncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M2",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/ELogMassEtaUncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M3",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/ELogMassUncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M4",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/Helpers.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M5",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/FlavourUncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M6",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/LargeRTopologyUncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M7",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/PerJetFlavourUncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M8",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/PileupUncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M9",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/PtAbsMassEtaUncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M10",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/PtAbsMassUncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M11",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/PtEtaUncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M12",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/PtLogPtMassForTagSFUncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M13",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/PtMassEtaUncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M14",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/PtMassUncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M15",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/PtUncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M16",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "JetUncertainties/PunchthroughUncertaintyComponent.h"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L3/M17",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/UncertaintyComponent.cxx"
+      } ]
+    } ]
+  }, {
+    "@type" : "group",
+    "name" : "L4",
+    "nested" : [ {
+      "@type" : "group",
+      "name" : "L4/M0",
+      "nested" : [ {
+        "@type" : "group",
+        "name" : "L4/M0/L0",
+        "nested" : [ {
+          "@type" : "group",
+          "name" : "L4/M0/L0/M0",
+          "nested" : [ {
+            "@type" : "item",
+            "name" : "JetUncertainties/UncertaintyGroup.h"
+          } ]
+        } ]
+      }, {
+        "@type" : "group",
+        "name" : "L4/M0/L1",
+        "nested" : [ {
+          "@type" : "group",
+          "name" : "L4/M0/L1/M0",
+          "nested" : [ {
+            "@type" : "group",
+            "name" : "L4/M0/L1/M0/L0",
+            "nested" : [ {
+              "@type" : "group",
+              "name" : "L4/M0/L1/M0/L0/M0",
+              "nested" : [ {
+                "@type" : "item",
+                "name" : "Root/UncertaintyGroup.cxx"
+              } ]
+            }, {
+              "@type" : "group",
+              "name" : "L4/M0/L1/M0/L0/M1",
+              "nested" : [ {
+                "@type" : "item",
+                "name" : "JetUncertainties/UncertaintySet.h"
+              } ]
+            } ]
+          }, {
+            "@type" : "group",
+            "name" : "L4/M0/L1/M0/Control",
+            "nested" : [ {
+              "@type" : "item",
+              "name" : "Root/UncertaintySet.cxx"
+            } ]
+          } ]
+        }, {
+          "@type" : "group",
+          "name" : "L4/M0/L1/M1",
+          "nested" : [ {
+            "@type" : "item",
+            "name" : "Root/ConfigHelper.cxx"
+          } ]
+        }, {
+          "@type" : "group",
+          "name" : "L4/M0/L1/M2",
+          "nested" : [ {
+            "@type" : "item",
+            "name" : "Root/CombinedMassUncertaintyComponent.cxx"
+          }, {
+            "@type" : "item",
+            "name" : "JetUncertainties/CombinedMassUncertaintyComponent.h"
+          } ]
+        }, {
+          "@type" : "group",
+          "name" : "L4/M0/L1/M3",
+          "nested" : [ {
+            "@type" : "item",
+            "name" : "JetUncertainties/CorrelationMatrix.h"
+          } ]
+        } ]
+      }, {
+        "@type" : "group",
+        "name" : "L4/M0/Control",
+        "nested" : [ {
+          "@type" : "item",
+          "name" : "Root/JetUncertaintiesTool.cxx"
+        } ]
+      } ]
+    } ]
+  }, {
+    "@type" : "group",
+    "name" : "L5",
+    "nested" : [ {
+      "@type" : "group",
+      "name" : "L5/M0",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "util/testTool.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M1",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "util/testResolution.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M2",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "util/testBJetRegression.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M3",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "util/MakeUncertaintyPlots.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M4",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "util/JMR_MakeUncertaintyPlots.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M5",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/FFJetSmearingTool.cxx"
+      }, {
+        "@type" : "item",
+        "name" : "util/FFJetSmearingTool_MyExample.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M6",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "testingMacros/code/test-UJU.cpp"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M7",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "testingMacros/code/ProduceReductionPlots.C"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M8",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "testingMacros/code/MakeUncertaintyPlots.C"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M9",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "testingMacros/code/MakeUJUncertaintyPlots.C"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M10",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "testingMacros/code/CompareCorrelations.C"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M11",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "src/components/JetUncertainties_entries.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M12",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/ValidityHistogram.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M13",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/ResolutionHelper.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M14",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/PunchthroughUncertaintyComponent.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M15",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/ELogMassUncertaintyComponent.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M16",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/ELogMassEtaUncertaintyComponent.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M17",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/CorrelationMatrix.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M18",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/ConstantUncertaintyComponent.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M19",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "util/MakeCorrelationMatrixPlots.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M20",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/ClosebyUncertaintyComponent.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M21",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/PtUncertaintyComponent.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M22",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/PtMassUncertaintyComponent.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M23",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/PtMassEtaUncertaintyComponent.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M24",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/PtLogPtMassForTagSFUncertaintyComponent.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M25",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/PtEtaUncertaintyComponent.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M26",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/PtAbsMassUncertaintyComponent.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M27",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/PtAbsMassEtaUncertaintyComponent.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M28",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/PerJetFlavourUncertaintyComponent.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M29",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/LargeRTopologyUncertaintyComponent.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M30",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/PileupUncertaintyComponent.cxx"
+      } ]
+    }, {
+      "@type" : "group",
+      "name" : "L5/M31",
+      "nested" : [ {
+        "@type" : "item",
+        "name" : "Root/FlavourUncertaintyComponent.cxx"
+      } ]
+    } ]
+  }, {
+    "@type" : "group",
+    "name" : "Isolated",
+    "nested" : [ {
+      "@type" : "item",
+      "name" : "testingMacros/code/MakeMultijetPlots_Njets.C"
+    }, {
+      "@type" : "item",
+      "name" : "testingMacros/code/MakeMultijetPlots.C"
+    }, {
+      "@type" : "item",
+      "name" : "testingMacros/random_stuff/TestJESUnc.C"
+    }, {
+      "@type" : "item",
+      "name" : "testingMacros/code/StressTest.C"
+    }, {
+      "@type" : "item",
+      "name" : "testingMacros/code/PropagateJES.C"
+    }, {
+      "@type" : "item",
+      "name" : "testingMacros/code/ProduceJESUncPlotsByCategory.C"
+    }, {
+      "@type" : "item",
+      "name" : "testingMacros/code/ProduceJESUncPlots.C"
+    } ]
+  } ]
+}
